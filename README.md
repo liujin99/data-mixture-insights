@@ -2,7 +2,7 @@
 
 LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 179 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 182 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（3B-A1 MoE 中训练、STEM accuracy 评估）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -30,7 +30,7 @@ LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察�
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 67 个：论文总表.md（全 179 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 67 个：论文总表.md（全 182 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 179 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 182 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -227,6 +227,9 @@ data-mixture-insights/
 | 176 | **ProMix** | Imperial College London | arXiv (2026.11, 2611.29873) | 15M proxy 域权重免重调迁移 7B VLA（68.4→76.2%）——proxy 权重跨规模迁移正面案例，与 QuaDMix proxy gap 失败分析对话（域错位+无开源） |
 | 177 | **OPMD: On-Policy Mid-Training Distillation** | 中科院软所等 | arXiv (2026.11, 2611.13855) | 同 1B 语料同配方 Llama-3.2-3B 涨、Qwen3-1.7B 降——"配比效果依赖底模"受控反例 |
 | 178 | **Scaling Laws for Vision-Language Fusion** | Sakana AI 系 | arXiv (2026.11, 2611.22351) | 模态配比 scaling law：mixture ratio×steps×sizes 统一预测，模型越大早融合越优（Explaining DMSL 家族多模态轴扩展） |
+| 182 | **BLADE: Bi-Level Adaptive Data Selection** | 牛津+北大 | arXiv (2026.11, 2606.18650) | Hessian-free 双层数据选择（excess-loss 系双层化）——**1B 选的 token 搬 7B 反而掉点**：proxy 跨尺度不可迁移又一处反例（#73/#26/#74 同线） |
+| 183 | **DAiSy: Online Data Selection** | EPFL（GRAPE 同组） | arXiv (2026.11, 2611.32294) | 线性辅助模型预测梯度效用分——在线选择评分从反传降到线性变换；增益过 SFT 存活、代价=通用 loss 变差 |
+| 184 | **Synthetic Pre-pretraining Survives Scale** | ETH 系学术组 | arXiv (2026.09, 2609.39827) | 合成 PPT 增益规模化存活但非语法先验（增益源=长程检索任务）、对配比组成稳健仅缺网页文本时衰减——合成线受控反例 |
 
 ### T4 轴外相关或初步工作
 
