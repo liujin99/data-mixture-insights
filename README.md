@@ -2,7 +2,7 @@
 
 LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 183 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 184 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（3B-A1 MoE 中训练、STEM accuracy 评估）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -30,7 +30,7 @@ LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察�
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 68 个：论文总表.md（全 183 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 69 个：论文总表.md（全 184 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 183 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 184 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -151,6 +151,7 @@ data-mixture-insights/
 | 180 | **TeleChat to Xing4（Xing4.1-Preview TR）** | 中国电信 Xingchen AGI Lab | arXiv 2611.22115（v3；模型 2026-11-23 开源） | **[有意思]** 国产芯片全栈工业级 TR（285B/17B 激活、8,192×昇腾 910C）但**零配比披露**——无 token 总量/语料/课程章节，数据侧仅后训练任务合成三元组："披露密度最薄档"负样本，价值=工业规模+国产全栈唯一代表+直播口述一手配套（详 `头部厂商TechReport_数据配比深度分析.md` §9） |
 | 181 | **星辰直播·数据配比口述报告（两场）** | 中国电信星辰实验室（讲者实名） | 直播口述（2026-11-27/28；ASR 转写已校正） | **[有意思]** 工业级口述报告源：TR 绝不写的配比实操口径——配比权=语料池所有权（降智根因+500B 实案）、万亿 MoE 对微脏敏感（清洗门槛随规模上升）、中训练中后期合成 ≥30%、配比三纪律+翻车两案例（理工科↑→文风机械化）、RL 数据难度 sample 判定法、terminal reward hacking（合成残留线索）；与库内 12 处交叉验证+Takeaway ①-⑧；⚠️ 口述纪律：机理可引、自报数字不独立引，T1 升格须书面/开源佐证（详 `星辰直播_数据配比深度分析.md`） |
 | 185 | **Piccolo: Co-Evolving Decision Models and Data through RSI** | 阿里巴巴（周靖人/Yaliang Li/Bolin Ding——DataMan 同班底） | arXiv 2611.24651（2026.11.18）+ agentscope-ai/Piccolo 实质开源 | **[高价值/新发现]** 0.8B-27B 决策模型家族 RSI 实验闭环（~600 实验/66 万样本）：**同配方换基座方向翻转**（Qwen3.5→3.8 视觉 79.97→77.86 递减、Harness 80.85→85.93 递增——配方对基座代际敏感，#162 OPMD 第二处证据）+**连续 loss 下降可与离散决策精度解耦**（#113/#122/#161 工业证词）；决策模型 SFT 层场景错位压 T2、按纪律不深读（详 [论文总表](docs/论文总表.md)） |
+| 187 | **InfiX-V1: New Progressive Training Paradigm** | InfiX AI（杨红霞——前阿里 M6/字节豆包） | arXiv 2611.41324+HF 权重（MIT）+数据集 OpenWeb/OpenMath（12-03 放出，CC-BY-NC） | **[高价值]** "模型生长+数据共扩"闭环范式工业 TR（209.6B/A14.4B/13.36T）：**InfiCoScale 数据随容量走**（宽扩→长尾知识/深扩→数学代码）、**Linear Switching 配比线性过渡**、**全局洗牌>分域交错**（消融可引）、IPF 长文三约束、MT 召回三信号；**MOPD 第四家**；数据部分兑现 300B+3.4B（2.2%、无配比表）；IPC 等效果数字不独立引（详 `docs/InfiX_V1_深度分析.md`） |
 
 ### T3 方向参考（综述 / 假说 / 场景错位 / 待验证）
 
