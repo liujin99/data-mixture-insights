@@ -15,6 +15,7 @@
 | **NVIDIA** | Nemotron 3 Ultra | 550B/55B MoE | 20T | 2026.6 | 2606.15007 |
 | **OpenAI** | Perplexity and Intelligence（测量口径披露 §8，非 TR） | — | 未披露 | 2026.11 | openai.com 博文 |
 | **中国电信 Xingchen AGI** | Xing4.1-Preview（§9，零配比披露档） | 285B/17B MoE（宽浅） | 未披露（直播口述源口径 30T，TR 无） | 2026.11 | 2611.22115 |
+| **MiniMax** | MiniMax-M4（§10，当前国模 SOTA·用户口径） | 2.74T/66B MoE | 未披露（PT 章节定性） | 2026.12 | 无 arXiv（GitHub TR PDF） |
 
 **筛选标准**：业界公认 AI 头部厂商 + frontier 规模 + 2025-2026 新发布。§9 为特殊收录（非典型头部 AI 厂商：工业级规模+国产芯片全栈线唯一代表+库内口述源档案的一手配套，详见该节）。
 
@@ -577,6 +578,17 @@ S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR
 
 **watch**：万亿级 cmHC 模型发布（直播预告的下一代）及其 TR 是否补数据章节；Xing4 系列后续版本披露升级。
 
+## 10. MiniMax-M4（MiniMax, 2.74T/66B, 2026.12——当前国模 SOTA，PT 薄档/MT-RL 机制厚档）
+
+**收录说明**：业界头部厂商（五厂 TR 盯哨名单成员）+ frontier 规模（2.74T/A66B/1M/原生多模态）+ **用户点名特别关注**（12-07 口径"当前的国模 SOTA"）。TR 2026-12-03 随 GitHub repo 发布（**首期快报 12-04 漏检**——权重未上 HF org + GitHub org 未在盯哨名单，复盘记更新日志 12-07；collect.sh 已补 orgs/MiniMax-AI）。**总表 #190（T2 [高价值]）+ 深读成档 [`MiniMaxM4_深度分析.md`](MiniMaxM4_深度分析.md)；用户裁定：先挂 T2，深读评估若内容很有价值再升 T1+工业实战精选候选。**
+
+**数据侧速记**（详深读档）：
+- **PT：薄档**——定性分类（web/书籍/学术/领域专属+视觉）、无 token 总数、无配比表（Xing4 级，"1/40"又一注脚）
+- **MT：配方厚档**——三阶段（192K 线性衰减+**PT 回放压 loss**→1M **恒定 Stage1 终值**→SFT 冷启动 cosine）；轨迹管线**分段改写/坏轮 mask**；六垂直域×推理力度五档；**算力分配 MT=PT 20%、RL=21%（阶段算力配比首披露）**
+- **MSynth**：RL 任务合成**三元组第四家**（⟨Query,World,Verifier⟩+Harbor 格式+gap 驱动三定向管线随训练扩产）
+- **MOPD：第五家工业佐证、机制最细**——GRPO 目标 advantage 换成裁剪后专家-学生 log-prob gap（sampled-token 免全词表）；28 专家路由+**四信号域权重**；能力缺口三信号**在线刷新数据 mixture/专家热换不停训**（动态配比工业最细版）；Muon μ 0.95→0.80 动量分析（理论 0.466 vs 实测 0.464）；分阶段视界扩展防专家 OOD 漂移
+- watch：权重落地（HF MiniMaxAI org/ModelScope，落地即核架构数字）+第三方评测/AA=升级评估输入；MSA2 伴生论文 arXiv 2612.07395（架构轴外）
+
 ## 附录：论文 URL
 
 - DeepSeek-V4: https://arxiv.org/abs/2606.19348
@@ -587,3 +599,4 @@ S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR
 - Nemotron 3.5 Super/Lightning: https://arxiv.org/abs/2610.38095
 - Singhal et al.（MT 完整配方伴生论文，#161）: https://arxiv.org/abs/2610.22019
 - Xing4（TeleChat to Xing4，Xing4.1-Preview，#180）: https://arxiv.org/abs/2611.22115
+- MiniMax-M4（#190，TR PDF）: https://github.com/MiniMax-AI/MiniMax-M4
