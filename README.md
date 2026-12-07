@@ -2,7 +2,7 @@
 
 LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 185 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 186 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a small-active-MoE mid-training use case with a STEM-accuracy focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（3B-A1 MoE 中训练、STEM accuracy 评估）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 185 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 186 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（3B-A1 MoE 中训练、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -234,6 +234,7 @@ data-mixture-insights/
 | 183 | **DAiSy: Online Data Selection** | EPFL（GRAPE 同组） | arXiv (2026.11, 2611.32294) | 线性辅助模型预测梯度效用分——在线选择评分从反传降到线性变换；增益过 SFT 存活、代价=通用 loss 变差 |
 | 184 | **Synthetic Pre-pretraining Survives Scale** | ETH 系学术组 | arXiv (2026.09, 2609.39827) | 合成 PPT 增益规模化存活但非语法先验（增益源=长程检索任务）、对配比组成稳健仅缺网页文本时衰减——合成线受控反例 |
 | 186 | **Nex N3-266B-Base（SII 从零预训练）** | 上海创智学院（学生主力，DeepSeek-V4 设计基础） | 工程项目（2026.12.02 空壳承诺仓+量子位 PR；无 TR） | **[有意思]** 学生团队 266B-A13B/15.8T 从零预训练+RSI 验证全部 4000+ 数据集——PR 四组受控对照**全自报未兑现**：同数据三起点 -6.6/持平/+6.6（proxy 反链第五处候选）、数据决策代价随规模放大（40B 10%→266B 30%+）、改写文本 +3.1 vs 原文 -0.8（数据墙=质量，#101 预训练级同构）、学生 84.0%>教师 35.6%（管线>教师）；重评触发器=开源兑现（详 [论文总表](docs/论文总表.md)） |
+| 189 | **Measuring Model Capabilities for Pacing the Frontier（Anthropic loss 曲线）** | Anthropic（Jared Kaplan，CSO） | 官方 research 文（2026.12.05） | **[有意思]** 对 Pachocki（#172）的直接回应：晒 Claude 2022→Fable 5.2 全系 loss 曲线（含未发布内部模型）与 OpenAI 同图对照；**算力<1e26 FLOPs 披露**；三条 loss 反对论证（RL 增益不可见/下界非上界/限预训练挤算力进 RL 更危险）；AECI 两厂互保持 ~10 分——测量口径家族成族，#172 触发器③命中（详 [论文总表](docs/论文总表.md)） |
 
 ### T4 轴外相关或初步工作
 
