@@ -1,14 +1,14 @@
 # Data Mixture Insights
 
-LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察库。
+LLM 预训练与中训练数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 187 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM **pretraining & mid-training data mixture** — 187 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
-> **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
+> **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
 ## 项目目标
 
-追踪、评估与归档 LLM 预训练数据配比（data mixture）领域的研究进展与工业实践，为配比方法的研究与工程实现提供参考。三条主线：
+追踪、评估与归档 LLM 预训练与中训练数据配比（data mixture）领域的研究进展与工业实践，为配比方法的研究与工程实现提供参考。三条主线：
 
 - **论文索引**：全部收录论文按可信度准则分 T1–T4 四档，每篇一句话核心结论；
 - **工业实战精选**：生产级模型真实在用的配比方法参考集（席位+证据分档）；
@@ -38,7 +38,7 @@ data-mixture-insights/
 
 对论文/报告的评估遵循证据强度分层：**定理 > 受控机制/反例 > 方向性结论 > 具体数字**——"X 有用"式正结论最易随规模蒸发，反例与算术账最耐用。在此之上核对五项准则（第 1–4 条裁"可信"〔准入级〕，第 5 条裁"价值"〔时效折损〕）；**梯队 = 可信 × 价值 × 场景**：
 
-1. **实验规模**：小规模模型/数据上的结论不必然适用于大规模。与工业主流规模（>100B 参数 / 数十 T tokens）相差 2 个数量级以上默认标 ⚠️ 规模外推风险；有多尺寸扫描或工业规模佐证可放宽。场景锚点：50B MoE（大规模模型、跨尺度验证梯子）。
+1. **实验规模**：小规模模型/数据上的结论不必然适用于大规模。与工业主流规模（>100B 参数 / 数十 T tokens）相差 2 个数量级以上默认标 ⚠️ 规模外推风险；有多尺寸扫描或工业规模佐证可放宽。场景锚点：50B MoE（大规模模型、跨尺度验证梯子）；**重点关注：预训练与中训练（pretraining/mid-training）数据配比**。
 2. **作者与机构**：作者背景（理论/统计/工程）与机构类型（头部厂商实验室 / 知名学术组 / 初创 / 单作者）作为可信度考量，行内标注。
 3. **业界关注度**：被大厂 TR 引用、工业采用、社区讨论度是正信号；缺乏关注度的工作在引用其结论前须回溯一手证据。
 4. **开源可审计 + 社区采用**：完全开源（代码 + 数据或权重，足以审计核心主张）且社区采用达标（star 千级量级 / 第三方实际采用 / ≥6 个月持续维护，满足其一）——综合权衡中按可信度最强档计；新发布（<6 个月）默认只计开源不计采用，达标后重评。
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 187 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE、数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 187 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
