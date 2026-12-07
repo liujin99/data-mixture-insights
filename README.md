@@ -1,14 +1,14 @@
 # Data Mixture Insights
 
-LLM 预训练与中训练数据配比（data mixture）领域的研究与工业实践洞察库。
+LLM 预训练数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM **pretraining & mid-training data mixture** — 187 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM pretraining **data mixture** — 187 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
 ## 项目目标
 
-追踪、评估与归档 LLM 预训练与中训练数据配比（data mixture）领域的研究进展与工业实践，为配比方法的研究与工程实现提供参考。三条主线：
+追踪、评估与归档 LLM 预训练数据配比（data mixture）领域的研究进展与工业实践，为配比方法的研究与工程实现提供参考。三条主线：
 
 - **论文索引**：全部收录论文按可信度准则分 T1–T4 四档，每篇一句话核心结论；
 - **工业实战精选**：生产级模型真实在用的配比方法参考集（席位+证据分档）；
