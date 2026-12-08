@@ -32,6 +32,7 @@
 ## 4. 回放：三层机制闭环（本档核心收获）
 
 - **数据层（锚定有效）**：家族工业数据点——NVIDIA 20%/Beam 10-35%/Marin 20.4%（库内）+**Zamba decay 段 60%、DeepSeek-V2 6T CPT token 上 30%（本帖新增两处）**；无原始 PT 数据时的替代="混合里保留一路通用 web 数据流换个名字叫 replay"
+- **〔12-08 回溯一手：两数据点均坐实〕**Zamba 60% = Zyphra Zamba TR（arXiv 2405.16712）原文 "replay fraction of **60% original pretraining data and 40% new annealing datasets**"（退火段 100+ 高质量数据集混入、re-warm+快速指数衰减、退火 checkpoint 全开源）；"DeepSeek-V2 6T CPT 30%" 实为 **DeepSeek-Coder-V2**（arXiv 2406.11931）——在 V2 的 **4.2T 中间 checkpoint（=decay 前）**上续训 6T，配比 **60% code/10% math/30% NL**、其中 NL "**directly sample from the training corpus in DeepSeek-V2**"（即回放 30%）——博主标签不精确（V2→应为 Coder-V2）、数字与机制全部准确，旋钮卡"从 decay 之前恢复训练"表述同源对上；**Ibrahim 剂量数字抽查通过**（5% replay 挽回 0.19/0.21 nat@10B/405M、25% replay→German 平均 loss 1.75，均原文一致）。两处与剂量规则同向互洽：Coder-V2 强域偏移（code/math 70%）用 30%≈强偏移 25% 档、Zamba 退火换 instruct/合成用 60%（高于 25% 档=生产保守侧）
 - **优化器层（过期动量）**：#191（Muon stale momentum——切换点清矩阵动量=零成本、-0.13 nats/token）已入库；本帖 LR 行补充：**"灾难性遗忘"有 1/4-1/2 其实来自 LR 日程而非数据**（同数据重 warmup+decay 仍 +0.1/+0.2 nats；换 SlimPajama +0.35/+0.45）——infinite-LR schedule 与未 decay checkpoint 续训的动机
 - **容量层（replay≠稀释）**：Allen-Zhu & Li 容量账——2 bits/param@~1000 次曝光、1 bit@100 次；int8 免费/int4 塌 0.7；**7/8 高熵垃圾损失 20× 容量、7/8 重复垃圾零代价**——回放数据=重复的在分布内已学类=不耗容量（消耗的是预算）；**provenance token 把 20× 挽回 2×、300 次曝光时追平**（模型学会按域路由容量）
 - 三层合读：M4"回放压 loss"独家主张现在有数据层（锚定）+优化器层（过期动量）+容量层（不耗容量）三个互相独立的解释面；**回放剂量问题（1-25% 甜点区）自此有"按偏移幅度"的定标规则**〔博客对 Ibrahim 的提炼〕
@@ -99,4 +100,4 @@
 - **可引**（回溯一手后）：CPT 旋钮卡全表；回放剂量规则与三层机制；MT↔RL 权重证据与加领域时机；LC 数据配比与评估纪律；知识注入格式结论；配比三重失败；Grok Cursor 轨迹/MiniMax PT 立场/Muon 版图（训练篇 TR 综合转述）
 - **转引必回一手**：本档所有数字（二手综述源纪律）；博主自引论文按其自我修正后的口径引
 - **〔博客判断〕标签**：MT 适度预算撬动前沿、MT 是分布+日程表的决定、格式一数量级、MOPD 默认化——综合观点可作启发不独立承重
-- 疑似库外一手（下一步引文差距扫描候选）：Physics of LLM 3.1/3.3（2309.14316/2404.05405）、EntiGraph（2409.07431）、OctoThinker（2506.20512）、PRISM（2603.17074）、Ibrahim CPT（2403.08763）、Repetition Mismatch（2606.07597）、Fu LC（2402.10171）、Gao LC（2410.02660）、Zhou 超参 scaling（2606.05610）、RRV（2605.08472）
+- 引文差距扫描 12-08 已执行：**Repetition Mismatch 系误报——已在库 #124 T2 [新发现]**；其余 10 篇 arXiv 一手全部核验存在（标题/作者/摘要核过，全部中训练/LC/CPT 正中）。**收录建议待用户裁定**：T2 [高价值]×3=Ibrahim CPT（2403.08763）/OctoThinker（2506.20512）/PRISM（2603.17074）；T3×5 行=Physics 3.1+3.3 合并一行（2309.14316/2404.05405）、Gao LC（2410.02660）、Fu LC（2402.10171）、EntiGraph（2409.07431）、Zhou 超参（2606.05610）；不收=RRV（2605.08472，价值中等偏低、本档已转述、用时回溯）。**手册回放家族条升级的数据点已回溯一手坐实**（见 §4 补注：Zamba=2405.16712、"DS-V2"实为 DeepSeek-Coder-V2=2406.11931）
