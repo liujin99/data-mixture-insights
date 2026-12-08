@@ -2,7 +2,7 @@
 
 LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM **data mixture** — 190 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM **data mixture** — 198 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -30,7 +30,7 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 72 个：论文总表.md（全 190 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 72 个：论文总表.md（全 198 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 190 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 198 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -155,6 +155,8 @@ data-mixture-insights/
 | 188 | **Generative Curation（Atlantic-CC 17.1T）** | 斯坦福 CRFM+Marin×Common Crawl | arXiv 2612.02061+repo+数据三件套全开源 | **[高价值]** LLM+NL 规格替换抽取+过滤两阶段→蒸馏三级瀑布（921× 吞吐）扫全量 CC=17.1T 可复现语料；同池 13.5× DCLM/1.3× Nemotron-CC 产出且 bpb 更低——**宽容过滤+域强调交配比层**（策展/配比分层）；改写塌多样 3.3×（#101 注脚）；Olmix 协议（#155）/bpb 口径（#172）复用（详 `docs/AtlanticCC_深度分析.md`） |
 | 190 | **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** | MiniMax（当前国模 SOTA·用户口径 12-07） | GitHub TR（2026.12.03；2.74T/A66B/1M；open-weight "soon" 未上 HF） | **[高价值]** RL 算力化旗舰：PT 薄档（无 token 数/配比表）但 **MT 三阶段配方+算力分配首披露（MT=PT 20%、RL=21%）**+**MSynth 任务三元组第四家**（⟨Query,World,Verifier⟩+Harbor+gap 驱动定向管线）+**MOPD 第五家机制最细**（裁剪专家-学生 log-prob gap 当 GRPO advantage、sampled-token 免全词表、28 专家路由+四信号域权重、**能力缺口三信号在线刷新 mixture/专家热换**）；先挂 T2，深读评估很有价值再升 T1+精选候选（详 `docs/MiniMaxM4_深度分析.md`） |
 | 193 | **Where Training Data Comes From / How Frontier Labs Train LLMs（Jiaxin Zhang 博客）** | Salesforce AI Research（Research Lead） | 博客两篇长文（2026.07/06；190+ 引文） | **[高价值]** **迄今最好的中训练文献地图**：CPT 旋钮卡（replay 按分布偏移定 1-25%、LR 调和量=CPT 预算/等效算力比）+回放三层机制（数据/优化器/容量——M4"回放压 loss"独家主张的机制补全）+MT↔RL 权重证据（RL 加不进新领域，配比大调只能发生在 MT）+LC 数据制造纪律+配比三重失败；Grok 4.5 真实 Cursor 轨迹进 MT、MiniMax=PT 回避合成派（M4 注脚）——"MT 是唯一适度预算仍能撬动接近前沿数字的阶段"（正对 50B/N=1-2 约束）；二手综述源：承重数字回溯一手后引（详 [论文总表](docs/论文总表.md)） |
+| 194 | **OctoThinker: Mid-training Incentivizes RL Scaling** | 上海交通大学（Pengfei Liu 组） | arXiv 2506.20512（2025.06；⚠️出窗预警 2027-06） | **[高价值]** MT 决定 RL-readiness 的学术主证（#193 文献地图 MT 侧最大单一一手）：高质量数学语料+~1% instruct 承重（89:10:1）+QA decay 段 30% 平台（分布对齐>体量）、**MT ckpt 按 post-RL 表现评**（base 分与 post-RL 解耦）、200B 数学 MT 把 MATH500 10→65.2；MT 样本格式=（问题，n 条已验证互异解法）、n≈rollout group size、无正确性过滤的多样性为负——50B MT 配比与评估纪律直接一手（详 [论文总表](docs/论文总表.md)） |
+| 195 | **PRISM: Demystifying Retention and Interaction in Mid-Training** | MIT-IBM Watson AI Lab | arXiv 2603.17074（2026.03） | **[高价值]** 跨 4 家族 7 模型 3B-24B 的 MT 系统横截面：~27B 高质量 token 稳定 +15-40 数学/代码/科学且通用不掉；**MT↔RL 权重证据一手**（MT 动 >90% 参数 vs RL ~5%、580×）——M4 §4.1"语料→轨迹旋转"时机规则的机制支撑+家族趋势 watch 基线（详 [论文总表](docs/论文总表.md)） |
 
 ### T3 方向参考（综述 / 假说 / 场景错位 / 待验证）
 
@@ -239,6 +241,8 @@ data-mixture-insights/
 | 189 | **Measuring Model Capabilities for Pacing the Frontier（Anthropic loss 曲线）** | Anthropic（Jared Kaplan，CSO） | 官方 research 文（2026.12.05） | **[有意思]** 对 Pachocki（#172）的直接回应：晒 Claude 2022→Fable 5.2 全系 loss 曲线（含未发布内部模型）与 OpenAI 同图对照；**算力<1e26 FLOPs 披露**；三条 loss 反对论证（RL 增益不可见/下界非上界/限预训练挤算力进 RL 更危险）；AECI 两厂互保持 ~10 分——测量口径家族成族，#172 触发器③命中（详 [论文总表](docs/论文总表.md)） |
 | 191 | **When Momentum Becomes Stale: Muon 动量过期 vs 数据切换** | Yanxi Xu, Geng-Ming Jiang（机构未核） | arXiv 2612.10927（cs.LG） | **[有意思]** 分阶段换配比后 Muon 动量仍"记着"旧 mixture（正交化放大过期方向）；已知切换点清空矩阵动量=零成本操作，web loss -0.13 nats/token 且 code 不伤（360M-7B 公开 ckpt 成立）——**M4 §4.1"回放压 loss"独家主张的学术机制侧**，M4"优化器状态逐阶段重置"恰是本文处方的工业实践（详 [论文总表](docs/论文总表.md)） |
 | 192 | **Strong Post-Training from Permissive, Reasoning-Dominant Pretraining** | Elganzory…Jitsev（MixtureVitae 系） | arXiv 2612.10296 | 指令/推理数据**前置进 PT 配比**+permissive 语料，Tulu3 SFT/DPO 后反超非许可配比（1.7B/300B 受控、去 OpenThoughts3 前置则增益大降）——退火期数据线的学术受控版+**数据许可属性=配比新维度**（详 [论文总表](docs/论文总表.md)） |
+| 196 | **Simple and Scalable Strategies to Continually Pre-train LLMs（Ibrahim CPT）** | Mila/ServiceNow 系 | arXiv 2403.08763（2024.03；⚠️时效出窗） | **[有意思]** CPT 回放剂量+LR 重热/再衰减经典锚点（#193 旋钮卡一手、Zamba TR 亦引）：剂量按偏移幅度（弱偏移 5% 挽回 0.19-0.21 nat、跨语言 25%）、LR 日程解释"遗忘"的 1/4-1/2——受控机制层豁免不折损、剂量数字层=历史锚点（2024 出窗，用户裁定降级 T3）（详 [论文总表](docs/论文总表.md)） |
+| 197 | **Predictable Scaling Laws of Optimal Hyperparameters for CPT** | Yongwei Zhou 等（机构未核） | arXiv 2606.05610（2026.06） | CPT 超参随有效算力可预测：dense 8B@55B token 应取 5e-5、5e-4 掉 3.7 平均分（GSM8K 40.7→31.1）——#193 旋钮卡 LR 行 2026 在窗侧一手，与 #196 经典侧构成两极（详 [论文总表](docs/论文总表.md)） |
 
 ### T4 轴外相关或初步工作
 
@@ -278,6 +282,10 @@ data-mixture-insights/
 | 153 | **IQuest-Q1** | IQuest | IQuest Report (2026.10, 2610.30949；开源) | 320B/15B MoE：S2 课程加码 code 配比+细粒度 mid-training 扩域渐进上下文+跨阶段 checkpoint 合并——MoE 中训练结构参照 |
 | 164 | **DRIVE** | Qing Liu/Xinrui Chen 等（未核） | arXiv (2026.10, 2610.32501) | 源预训练数据不可得时 SFT 样本加权替代回放（contribution+多样性信号可微加权+先验正则）——SFT 层轴外备查 |
 | 179 | **PhysicsLM 4.2** | Meta（Allen-Zhu） | arXiv (2026.11, 2611.24963) | "ICL 推理例子应早进预训练而非留给中训练"（8B/1-2T、64 runs 工业级受控，架构为主仅留此句） |
+| 198 | **Synthetic Continued Pretraining（EntiGraph）** | 斯坦福（Hashimoto/Candès） | arXiv 2409.07431（2024.09；⚠️时效出窗） | 知识注入生产级方法一手（#193 §5 回溯目标）：实体关系图合成膨胀 1.3M→455M、闭卷 39.49→56.22=RAG 增益 80%、raw CPT 反而低于 base——机制层豁免、数字层历史锚点 |
+| 199 | **How to Train Long-Context Language Models (Effectively)** | 普林斯顿 | arXiv 2410.02660（2024.10；⚠️时效出窗） | LC 数据配比与评估纪律一手（#193 §7 主源）：SFT 后+下游任务评估（ppl/NIAH 不可用）、100% 长数据<60%、短流定数学、短 context MT 毁 LC+15% base 权重合并修复——M4 1M 第三方检验框架 |
+| 200 | **Data Engineering for Scaling Language Models to 128K Context** | 爱丁堡/MIT-IBM | arXiv 2402.10171（2024.02；⚠️时效出窗） | "能力是解锁不是装入"+NIAH 对训练长度范围过拟合（100M→5B 峰值→10B 回落）——LC 线机制层一手，与 #199 互补 |
+| 201 | **Physics of LLM Part 3.1/3.3（知识存储与容量）** | Meta（Allen-Zhu & Li；Part 4.2=#179 同系列） | arXiv 2309.14316+2404.05405（2023.09/2024.04；⚠️时效出窗） | 知识注入多样性（改写 9.7→96.6）+**回放不占容量**（2 bit/param、高熵垃圾 20×、provenance token 20×→2×）——#193 回放三层闭环容量层支柱；定律/机制层豁免、数字层历史锚点 |
 
 ## 核心洞察（Takeaway）
 
