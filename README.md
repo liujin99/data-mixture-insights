@@ -2,7 +2,7 @@
 
 LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded research-insight library on LLM **data mixture** — 187 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded research-insight library on LLM **data mixture** — 189 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -30,7 +30,7 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 71 个：论文总表.md（全 187 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 71 个：论文总表.md（全 189 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 更新日志.md + 关键Takeaway.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 187 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 189 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -236,6 +236,8 @@ data-mixture-insights/
 | 184 | **Synthetic Pre-pretraining Survives Scale** | ETH 系学术组 | arXiv (2026.09, 2609.39827) | 合成 PPT 增益规模化存活但非语法先验（增益源=长程检索任务）、对配比组成稳健仅缺网页文本时衰减——合成线受控反例 |
 | 186 | **Nex N3-266B-Base（SII 从零预训练）** | 上海创智学院（学生主力，DeepSeek-V4 设计基础） | 工程项目（2026.12.02 空壳承诺仓+量子位 PR；无 TR） | **[有意思]** 学生团队 266B-A13B/15.8T 从零预训练+RSI 验证全部 4000+ 数据集——PR 四组受控对照**全自报未兑现**：同数据三起点 -6.6/持平/+6.6（proxy 反链第五处候选）、数据决策代价随规模放大（40B 10%→266B 30%+）、改写文本 +3.1 vs 原文 -0.8（数据墙=质量，#101 预训练级同构）、学生 84.0%>教师 35.6%（管线>教师）；重评触发器=开源兑现（详 [论文总表](docs/论文总表.md)） |
 | 189 | **Measuring Model Capabilities for Pacing the Frontier（Anthropic loss 曲线）** | Anthropic（Jared Kaplan，CSO） | 官方 research 文（2026.12.05） | **[有意思]** 对 Pachocki（#172）的直接回应：晒 Claude 2022→Fable 5.2 全系 loss 曲线（含未发布内部模型）与 OpenAI 同图对照；**算力<1e26 FLOPs 披露**；三条 loss 反对论证（RL 增益不可见/下界非上界/限预训练挤算力进 RL 更危险）；AECI 两厂互保持 ~10 分——测量口径家族成族，#172 触发器③命中（详 [论文总表](docs/论文总表.md)） |
+| 191 | **When Momentum Becomes Stale: Muon 动量过期 vs 数据切换** | Yanxi Xu, Geng-Ming Jiang（机构未核） | arXiv 2612.10927（cs.LG） | **[有意思]** 分阶段换配比后 Muon 动量仍"记着"旧 mixture（正交化放大过期方向）；已知切换点清空矩阵动量=零成本操作，web loss -0.13 nats/token 且 code 不伤（360M-7B 公开 ckpt 成立）——**M4 §4.1"回放压 loss"独家主张的学术机制侧**，M4"优化器状态逐阶段重置"恰是本文处方的工业实践（详 [论文总表](docs/论文总表.md)） |
+| 192 | **Strong Post-Training from Permissive, Reasoning-Dominant Pretraining** | Elganzory…Jitsev（MixtureVitae 系） | arXiv 2612.10296 | 指令/推理数据**前置进 PT 配比**+permissive 语料，Tulu3 SFT/DPO 后反超非许可配比（1.7B/300B 受控、去 OpenThoughts3 前置则增益大降）——退火期数据线的学术受控版+**数据许可属性=配比新维度**（详 [论文总表](docs/论文总表.md)） |
 
 ### T4 轴外相关或初步工作
 
