@@ -56,7 +56,7 @@ data-mixture-insights/
 
 ### 工业实战精选
 
-> **判断准则：工业级模型真正在使用的配比方法**——先不管创新性，主打生产采用证据；参照它们可能不是最优，但不会差到哪里去，远比"为发 paper 而做的研究"可靠（后者存在美化可能）。与 T1-T4 不同维度（**生产采用过滤** vs 可信度分层），不是"更高梯队"，入选者均为 T1 行（已计入 T1–T4 统计，不另计）。**证据三档**：一档=TR 直接描述生产使用；二档=开源资产可审计（含第三方生产采用）；三档=≥2 家独立头部厂商披露同款实践。**十一环节操作手册、席位明细与边界记录见 [`docs/工业实战操作手册.md`](docs/工业实战操作手册.md)**。
+> **判断准则：工业级模型真正在使用的配比方法**——先不管创新性，主打生产采用证据；参照它们可能不是最优，但不会差到哪里去，远比"为发 paper 而做的研究"可靠（后者存在美化可能）。与 T1-T4 不同维度（**生产采用过滤** vs 可信度分层），不是"更高梯队"，入选者均为 T1 行（已计入 T1–T4 统计，不另计）。**证据三档**：一档=TR 直接描述生产使用；二档=开源资产可审计（含第三方生产采用）；三档=≥2 家独立头部厂商披露同款实践。**收录准则补（2026-12-10 用户裁定，两条）**：① **方法优先于数字**——数字属厂内特定语料与预算下的"绝对量"不跨厂迁移、方法与机制才可迁移，数字披露非入席必要条件；② **模型可信度门槛**——方法披露须源自能力可验证或背书可信的模型（生产部署/厂商背书、第三方能力验证、机构信用持续产出、方法被广泛复现，任占其一），能力未经独立验证的首发模型不入直接参照席（自报小样本方法无法区分方法有效性与弱模型特异行为，干扰大于参照；按素材级收录、第三方验证落地后重议）。**十一环节操作手册、席位明细与边界记录见 [`docs/工业实战操作手册.md`](docs/工业实战操作手册.md)**。
 
 | 席 | # | 论文 | 机构 | Venue | 一句话核心 |
 |---|---|------|------|-------|-----------|
@@ -67,6 +67,7 @@ data-mixture-insights/
 | ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
 | ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR（一档）：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源（档位一） |
 | ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR（一档，12-10"方法>数字"判据后入席）：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
+| ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR（一档，12-10 终裁直接入席——方法判据+信号臂已命中）：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
 
 **深读落点**：`头部厂商TechReport_数据配比深度分析.md` §2/§7 · `OpenMidtrainingRecipe_深度分析.md` · `NemotronCLIMB_深度分析.md` · `MAI_Thinking_1_深度分析.md` · `Marin535B_Harrier_深度分析.md` · `Beam_深度分析.md`
 
@@ -95,6 +96,7 @@ data-mixture-insights/
 | 132 | **SuperValid: Capability-Aligned OOD Validation** | 蚂蚁集团 | arXiv (2026.05, 2605.28179) | **[高价值]** IID 验证 loss 在配比变化时会漂、capability 级 OOD 验证集不漂（2T tokens 受控实锤）——扫配比期间用什么当监控信号的答案 |
 | 173 | **Beam Model Technical Report** | Reflection AI（新 lab 首个开源权重模型） | Tech Report（arXiv 2611.26358，2026.11.19） | **[工业实战/高价值]** 全链路摊账 TR：PT 配比分域轮次表+质量分档加权**因果消融**（同档均匀对照收益消失）+域分区保技术内容+Keep-AUC 0.949+**MT 回放第二家**（10%/35% 剂量阶段依赖）——分栏第 6 席（注记：分数主张未复现、数据未开源）（详 [论文总表](docs/论文总表.md)） |
 | 202 | **MiMo-V2.6 Technical Report（Xiaomi MiMo）** | 小米（用户裁定 12-10：工业第二梯队） | TR PDF（HF repo 44 页；Pro 1.02T/A42B·30T+Flash 310B/A15B·48T；**权重 MIT 全开**） | **[工业实战/高价值]** 分栏第 7 席（2026-12-10 判据裁定"方法>数字"后入席）：**MT 方法五条**——三目标定位（为 RL 备料第二家）+agent-centric mixture（真实轨迹第三家）+**优化器切换在 MT**（AdamW→Muown 实测无 spike，与 #191/M4 三角）+**QAT 归 MT**+**MT 对齐数据**（hacking 反例回灌）；数字层空如实记（注记：效果自报素材级）（详 `docs/XiaomiMiMo_V2.6_深度分析.md`） |
+| 190 | **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** | MiniMax（当前国模 SOTA·用户口径 12-07） | GitHub TR（2026.12.03；2.74T/A66B/1M；open-weight 未落地） | **[工业实战/高价值]** 分栏第 8 席（2026-12-10 终裁直接入席）：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+**回放压 loss** rationale 首披露）+**算力锚 MT=PT 20%/RL=21%**（全库唯一可迁移相对量）+MOPD 动态域配比（在线刷新 mixture/专家热换）+MSynth 任务三元组+领域清单决策在 MT 层；信通院方升 Top10（唯一国产）第三方验证；**注记**：效果自报素材级、权重未落地（落地去注记）（详 `docs/MiniMaxM4_深度分析.md`） |
 
 ### T2 高相关（未全达 T1 准入）
 
@@ -155,7 +157,6 @@ data-mixture-insights/
 | 185 | **Piccolo: Co-Evolving Decision Models and Data through RSI** | 阿里巴巴（周靖人/Yaliang Li/Bolin Ding——DataMan 同班底） | arXiv 2611.24651（2026.11.18）+ agentscope-ai/Piccolo 实质开源 | **[高价值/新发现]** 0.8B-27B 决策模型家族 RSI 实验闭环（~600 实验/66 万样本）：**同配方换基座方向翻转**（Qwen3.5→3.8 视觉 79.97→77.86 递减、Harness 80.85→85.93 递增——配方对基座代际敏感，#162 OPMD 第二处证据）+**连续 loss 下降可与离散决策精度解耦**（#113/#122/#161 工业证词）；决策模型 SFT 层场景错位压 T2、按纪律不深读（详 [论文总表](docs/论文总表.md)） |
 | 187 | **InfiX-V1: New Progressive Training Paradigm** | InfiX AI（杨红霞——前阿里 M6/字节豆包） | arXiv 2611.41324+HF 权重（MIT）+数据集 OpenWeb/OpenMath（12-03 放出，CC-BY-NC） | **[高价值]** "模型生长+数据共扩"闭环范式工业 TR（209.6B/A14.4B/13.36T）：**InfiCoScale 数据随容量走**（宽扩→长尾知识/深扩→数学代码）、**Linear Switching 配比线性过渡**、**全局洗牌>分域交错**（消融可引）、IPF 长文三约束、MT 召回三信号；**MOPD 第四家**；数据部分兑现 300B+3.4B（2.2%、无配比表）；IPC 等效果数字不独立引（详 `docs/InfiX_V1_深度分析.md`） |
 | 188 | **Generative Curation（Atlantic-CC 17.1T）** | 斯坦福 CRFM+Marin×Common Crawl | arXiv 2612.02061+repo+数据三件套全开源 | **[高价值]** LLM+NL 规格替换抽取+过滤两阶段→蒸馏三级瀑布（921× 吞吐）扫全量 CC=17.1T 可复现语料；同池 13.5× DCLM/1.3× Nemotron-CC 产出且 bpb 更低——**宽容过滤+域强调交配比层**（策展/配比分层）；改写塌多样 3.3×（#101 注脚）；Olmix 协议（#155）/bpb 口径（#172）复用（详 `docs/AtlanticCC_深度分析.md`） |
-| 190 | **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** | MiniMax（当前国模 SOTA·用户口径 12-07） | GitHub TR（2026.12.03；2.74T/A66B/1M；open-weight "soon" 未上 HF） | **[高价值]** RL 算力化旗舰：PT 薄档（无 token 数/配比表）但 **MT 三阶段配方+算力分配首披露（MT=PT 20%、RL=21%）**+**MSynth 任务三元组第四家**（⟨Query,World,Verifier⟩+Harbor+gap 驱动定向管线）+**MOPD 第五家机制最细**（裁剪专家-学生 log-prob gap 当 GRPO advantage、sampled-token 免全词表、28 专家路由+四信号域权重、**能力缺口三信号在线刷新 mixture/专家热换**）；先挂 T2，深读评估很有价值再升 T1+精选候选（详 `docs/MiniMaxM4_深度分析.md`） |
 | 193 | **Where Training Data Comes From / How Frontier Labs Train LLMs（Jiaxin Zhang 博客）** | Salesforce AI Research（Research Lead） | 博客两篇长文（2026.07/06；190+ 引文） | **[高价值]** **迄今最好的中训练文献地图**：CPT 旋钮卡（replay 按分布偏移定 1-25%、LR 调和量=CPT 预算/等效算力比）+回放三层机制（数据/优化器/容量——M4"回放压 loss"独家主张的机制补全）+MT↔RL 权重证据（RL 加不进新领域，配比大调只能发生在 MT）+LC 数据制造纪律+配比三重失败；Grok 4.5 真实 Cursor 轨迹进 MT、MiniMax=PT 回避合成派（M4 注脚）——"MT 是唯一适度预算仍能撬动接近前沿数字的阶段"（正对 50B/N=1-2 约束）；二手综述源：承重数字回溯一手后引（详 [论文总表](docs/论文总表.md)） |
 | 194 | **OctoThinker: Mid-training Incentivizes RL Scaling** | 上海交通大学（Pengfei Liu 组） | arXiv 2506.20512（2025.06；⚠️出窗预警 2027-06） | **[高价值]** MT 决定 RL-readiness 的学术主证（#193 文献地图 MT 侧最大单一一手）：高质量数学语料+~1% instruct 承重（89:10:1）+QA decay 段 30% 平台（分布对齐>体量）、**MT ckpt 按 post-RL 表现评**（base 分与 post-RL 解耦）、200B 数学 MT 把 MATH500 10→65.2；MT 样本格式=（问题，n 条已验证互异解法）、n≈rollout group size、无正确性过滤的多样性为负——50B MT 配比与评估纪律直接一手（详 [论文总表](docs/论文总表.md)） |
 | 195 | **PRISM: Demystifying Retention and Interaction in Mid-Training** | MIT-IBM Watson AI Lab | arXiv 2603.17074（2026.03） | **[高价值]** 跨 4 家族 7 模型 3B-24B 的 MT 系统横截面：~27B 高质量 token 稳定 +15-40 数学/代码/科学且通用不掉；**MT↔RL 权重证据一手**（MT 动 >90% 参数 vs RL ~5%、580×）——M4 §4.1"语料→轨迹旋转"时机规则的机制支撑+家族趋势 watch 基线（详 [论文总表](docs/论文总表.md)） |
