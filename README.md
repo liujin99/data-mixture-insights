@@ -60,14 +60,14 @@ data-mixture-insights/
 
 | 席 | # | 论文 | 机构 | Venue | 一句话核心 |
 |---|---|------|------|-------|-----------|
-| ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产——**分栏唯一二档证据**，披露密度天花板 |
+| ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产，披露密度天花板 |
 | ② | 160+161 | **Nemotron 3.5 Super/Lightning + Singhal Recipe** | NVIDIA | Tech Report (2026.10, 2610.38095) + arXiv 2610.22019 | 首个量化配方全公开的工业级 agentic 中训练：域数据 ~75%+**PT 回放 20%**（40% 无增益消融）+轨迹封顶 10-15%+SFT 桥评测 |
 | ③ | 74 | **定比例=业界事实"手调"** + CLIMB | NVIDIA 等 | NeurIPS 2025 | **无一家头部披露用自动搜索定生产配比**——手调+消融+护栏+桥；CLIMB=唯一开源搜索参考（方法未进自家生产线） |
 | ④ | 73 | **MAI-Thinking-1** | Microsoft AI | Tech Report (2026.08) | 千 proxy 实证 rank non-invariance（"proxy 排名不可信"最强工业证据）+memorization-aware 重复上限+完整配比表 |
 | ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
-| ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR（一档）：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源（档位一） |
-| ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR（一档，12-10"方法>数字"判据后入席）：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
-| ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR（一档，12-10 终裁直接入席——方法判据+信号臂已命中）：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
+| ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源 |
+| ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
+| ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
 
 **深读落点**：`头部厂商TechReport_数据配比深度分析.md` §2/§7 · `OpenMidtrainingRecipe_深度分析.md` · `NemotronCLIMB_深度分析.md` · `MAI_Thinking_1_深度分析.md` · `Marin535B_Harrier_深度分析.md` · `Beam_深度分析.md`
 
@@ -95,8 +95,8 @@ data-mixture-insights/
 | 110 | **Marin 535B Hero Run / Harrier 数据管线** | Open Athena（Stanford 起源） | 开源工程项目（2026.08-09） | **[高价值]** 535B/18T 全程可审计的开源训练项目：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out——配比方法学的开源对照实验室；全开源+~4k★ 社区采用（准则4 命中） |
 | 132 | **SuperValid: Capability-Aligned OOD Validation** | 蚂蚁集团 | arXiv (2026.05, 2605.28179) | **[高价值]** IID 验证 loss 在配比变化时会漂、capability 级 OOD 验证集不漂（2T tokens 受控实锤）——扫配比期间用什么当监控信号的答案 |
 | 173 | **Beam Model Technical Report** | Reflection AI（新 lab 首个开源权重模型） | Tech Report（arXiv 2611.26358，2026.11.19） | **[工业实战/高价值]** 全链路摊账 TR：PT 配比分域轮次表+质量分档加权**因果消融**（同档均匀对照收益消失）+域分区保技术内容+Keep-AUC 0.949+**MT 回放第二家**（10%/35% 剂量阶段依赖）——分栏第 6 席（注记：分数主张未复现、数据未开源）（详 [论文总表](docs/论文总表.md)） |
-| 202 | **MiMo-V2.6 Technical Report（Xiaomi MiMo）** | 小米（用户裁定 12-10：工业第二梯队） | TR PDF（HF repo 44 页；Pro 1.02T/A42B·30T+Flash 310B/A15B·48T；**权重 MIT 全开**） | **[工业实战/高价值]** 分栏第 7 席（2026-12-10 判据裁定"方法>数字"后入席）：**MT 方法五条**——三目标定位（为 RL 备料第二家）+agent-centric mixture（真实轨迹第三家）+**优化器切换在 MT**（AdamW→Muown 实测无 spike，与 #191/M4 三角）+**QAT 归 MT**+**MT 对齐数据**（hacking 反例回灌）；数字层空如实记（注记：效果自报素材级）（详 `docs/XiaomiMiMo_V2.6_深度分析.md`） |
-| 190 | **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** | MiniMax（当前国模 SOTA·用户口径 12-07） | GitHub TR（2026.12.03；2.74T/A66B/1M；open-weight 未落地） | **[工业实战/高价值]** 分栏第 8 席（2026-12-10 终裁直接入席）：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+**回放压 loss** rationale 首披露）+**算力锚 MT=PT 20%/RL=21%**（全库唯一可迁移相对量）+MOPD 动态域配比（在线刷新 mixture/专家热换）+MSynth 任务三元组+领域清单决策在 MT 层；信通院方升 Top10（唯一国产）第三方验证；**注记**：效果自报素材级、权重未落地（落地去注记）（详 `docs/MiniMaxM4_深度分析.md`） |
+| 202 | **MiMo-V2.6 Technical Report（Xiaomi MiMo）** | 小米（工业第二梯队） | TR PDF（HF repo 44 页；Pro 1.02T/A42B·30T+Flash 310B/A15B·48T；**权重 MIT 全开**） | **[工业实战/高价值]** 分栏第 7 席：**MT 方法五条**——三目标定位（为 RL 备料第二家）+agent-centric mixture（真实轨迹第三家）+**优化器切换在 MT**（AdamW→Muown 实测无 spike，与 #191/M4 三角）+**QAT 归 MT**+**MT 对齐数据**（hacking 反例回灌）；数字层空如实记（注记：效果自报素材级）（详 `docs/XiaomiMiMo_V2.6_深度分析.md`） |
+| 190 | **MiniMax-M4: Scaling Model Intelligence Under Compute Constraints** | MiniMax（当前国模 SOTA） | GitHub TR（2026.12.03；2.74T/A66B/1M；open-weight 未落地） | **[工业实战/高价值]** 分栏第 8 席：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+**回放压 loss** rationale 首披露）+**算力锚 MT=PT 20%/RL=21%**（全库唯一可迁移相对量）+MOPD 动态域配比（在线刷新 mixture/专家热换）+MSynth 任务三元组+领域清单决策在 MT 层；信通院方升 Top10（唯一国产）第三方验证；**注记**：效果自报素材级、权重未落地（落地去注记）（详 `docs/MiniMaxM4_深度分析.md`） |
 
 ### T2 高相关（未全达 T1 准入）
 
@@ -244,7 +244,7 @@ data-mixture-insights/
 | 189 | **Measuring Model Capabilities for Pacing the Frontier（Anthropic loss 曲线）** | Anthropic（Jared Kaplan，CSO） | 官方 research 文（2026.12.05） | **[有意思]** 对 Pachocki（#172）的直接回应：晒 Claude 2022→Fable 5.2 全系 loss 曲线（含未发布内部模型）与 OpenAI 同图对照；**算力<1e26 FLOPs 披露**；三条 loss 反对论证（RL 增益不可见/下界非上界/限预训练挤算力进 RL 更危险）；AECI 两厂互保持 ~10 分——测量口径家族成族，#172 触发器③命中（详 [论文总表](docs/论文总表.md)） |
 | 191 | **When Momentum Becomes Stale: Muon 动量过期 vs 数据切换** | Yanxi Xu, Geng-Ming Jiang（机构未核） | arXiv 2612.10927（cs.LG） | **[有意思]** 分阶段换配比后 Muon 动量仍"记着"旧 mixture（正交化放大过期方向）；已知切换点清空矩阵动量=零成本操作，web loss -0.13 nats/token 且 code 不伤（360M-7B 公开 ckpt 成立）——**M4 §4.1"回放压 loss"独家主张的学术机制侧**，M4"优化器状态逐阶段重置"恰是本文处方的工业实践（详 [论文总表](docs/论文总表.md)） |
 | 192 | **Strong Post-Training from Permissive, Reasoning-Dominant Pretraining** | Elganzory…Jitsev（MixtureVitae 系） | arXiv 2612.10296 | 指令/推理数据**前置进 PT 配比**+permissive 语料，Tulu3 SFT/DPO 后反超非许可配比（1.7B/300B 受控、去 OpenThoughts3 前置则增益大降）——退火期数据线的学术受控版+**数据许可属性=配比新维度**（详 [论文总表](docs/论文总表.md)） |
-| 196 | **Simple and Scalable Strategies to Continually Pre-train LLMs（Ibrahim CPT）** | Mila/ServiceNow 系 | arXiv 2403.08763（2024.03；⚠️时效出窗） | **[有意思]** CPT 回放剂量+LR 重热/再衰减经典锚点（#193 旋钮卡一手、Zamba TR 亦引）：剂量按偏移幅度（弱偏移 5% 挽回 0.19-0.21 nat、跨语言 25%）、LR 日程解释"遗忘"的 1/4-1/2——受控机制层豁免不折损、剂量数字层=历史锚点（2024 出窗，用户裁定降级 T3）（详 [论文总表](docs/论文总表.md)） |
+| 196 | **Simple and Scalable Strategies to Continually Pre-train LLMs（Ibrahim CPT）** | Mila/ServiceNow 系 | arXiv 2403.08763（2024.03；⚠️时效出窗） | **[有意思]** CPT 回放剂量+LR 重热/再衰减经典锚点（#193 旋钮卡一手、Zamba TR 亦引）：剂量按偏移幅度（弱偏移 5% 挽回 0.19-0.21 nat、跨语言 25%）、LR 日程解释"遗忘"的 1/4-1/2——受控机制层豁免不折损、剂量数字层=历史锚点（2024 出窗，降级 T3）（详 [论文总表](docs/论文总表.md)） |
 | 197 | **Predictable Scaling Laws of Optimal Hyperparameters for CPT** | Yongwei Zhou 等（机构未核） | arXiv 2606.05610（2026.06） | CPT 超参随有效算力可预测：dense 8B@55B token 应取 5e-5、5e-4 掉 3.7 平均分（GSM8K 40.7→31.1）——#193 旋钮卡 LR 行 2026 在窗侧一手，与 #196 经典侧构成两极（详 [论文总表](docs/论文总表.md)） |
 
 ### T4 轴外相关或初步工作
