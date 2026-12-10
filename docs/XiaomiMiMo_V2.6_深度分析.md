@@ -1,6 +1,6 @@
 # Xiaomi MiMo-V2.6 Technical Report 深度分析（小米，Pro 1.02T/A42B·30T + Flash 310B/A15B·48T，omni-modal）
 
-> **触发背景**：用户 12-10 问询"小米今天新发的 MiMiMo"——全渠道（HF/GitHub/量子位 RSS/小米官网 blog）查无名为 "MiMiMo" 的模型；**当天实际发布 = MiMo-Code / MiMo Desktop 产品**（官网域名 `xiaomimimo.com`，连读极易成 "MiMiMo"），其背后"新模型" = **MiMo-V2.6 系列**（11-27 权重落 HF）——即本档分析对象。TR：44 页 PDF（`XiaomiMiMo/MiMo-V2.6-Pro-RL` repo 内 `MiMo_V2_6_technical_report.pdf`，pypdf 提取全文存 /tmp/mimo_v26_tr.txt）。
+> **触发背景**：用户 12-10 问询"小米今天新发的 MiMiMo"——首查（HF/GitHub/量子位/官网）误判为 MiMo-Code/Desktop 产品线（域名 `xiaomimimo.com` 连读同形）；**用户二次纠正后核得真身：MiMiMo = 小米新架构**（arXiv 2612.13385，2026-12-08，LLM-Core Xiaomi + 上交 LUMIA Lab——见 §10）。当天实际发布的产品 MiMo-Code/MiMo Desktop 其背后模型 = **MiMo-V2.6 系列**（11-27 权重落 HF）——本档分析对象。TR：44 页 PDF（`XiaomiMiMo/MiMo-V2.6-Pro-RL` repo 内 `MiMo_V2_6_technical_report.pdf`，pypdf 提取全文存 /tmp/mimo_v26_tr.txt）。
 >
 > **用户裁定（2026-12-10）**：入库 **T2 [高价值]** + 深读成档；模型等级 = **工业第二梯队**（强于 Nemotron 折价档、弱于 M4 强参照档）；**不提工业实战精选席位**（不进分栏）。
 
@@ -64,3 +64,11 @@
 - 小米后续若披露 MT 算力占比/回放比例/配比表 → 家族趋势完整第二家（M4 §4.1 watch 数字侧闭合）
 - Qu et al. 2026 引文核 arXiv 一手（优化器切换负报告——#191 邻接）
 - MiMo-Code/Desktop 产品迭代（模型侧暂无单独 TR 迹象）
+
+## 10. MiMiMo 架构（arXiv 2612.13385，2026-12-08——用户问询真身，12-10 记档）
+
+- **归属**：LLM-Core Xiaomi + LUMIA Lab（上交，Zhouhan Lin）——小米架构线一手；媒体 12-10 跟进（用户"今天透露"口径对应）。
+- **内容**：HySparse2 + **expert-tied loop**——700B MoE 上对 self-decoder 22 层 block 加二次前向、两遍**仅共享专家**；+0.74% 参数 ≈ +38% 参数的深度上采（depth upcycling）效果（三个 agentic 基准持平，val/held-out loss 全场最低）；**重复下自正则**：轨迹见 8× 时训练 loss 更高、验证 loss 低 11%（增益随重复增长）——**重复轴（#13/#123/#124）的架构交互注脚**：共享权重的深度=天然正则；token 效率：pass rate +8.5~20.9pp 且每 rollout 少 11-36% token。
+- **判档**：**架构轴外不入行**（MSA2 2612.07395 先例——伴生架构论文记于厂商档内不占总表行）；两处数据侧注脚（重复自正则/agentic 轨迹 FT）已有库内线承接，不增行。
+- **首查漏检教训（记档）**：用户说"新模型"时搜法必须含 **arXiv 论文名检索**——首查只扫了 HF 模型名/产品/新闻，漏掉 12-08 已挂 arXiv 的论文本体。
+- **watch**：loop 若进 MiMo 下一版生产架构（V2.7/V3 TR 出现 loop 字样）→ 生态记档升级。
