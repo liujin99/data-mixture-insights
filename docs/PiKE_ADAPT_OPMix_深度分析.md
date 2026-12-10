@@ -12,7 +12,7 @@
 | 22 | ADAPT | Cambridge + Oxford + Samsung | **ICLR'26** | 在线样本级 reweighting | **中** |
 | 23 | OP-Mix | NYU + CMU + Microsoft | arXiv'26 | LoRA 插值模拟配比 | **高** |
 
-**注 1**: 用户指定的第 4 篇 "Group-Level Data Selection" 即 Group-MATES (paper 19)，已在 `GroupMATES_深度分析.md` 中分析。
+**注 1**: "Group-Level Data Selection"（原清单第 4 篇）即 Group-MATES (paper 19)，已在 `GroupMATES_深度分析.md` 中分析。
 
 **注 2**: OP-Mix (paper 23) 与 paper 15 为同一篇论文（已确认文件完全一致），以下分析基于全文精读，比 paper 15 的初始分析更为深入。
 

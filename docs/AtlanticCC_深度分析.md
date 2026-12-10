@@ -1,6 +1,6 @@
 # Atlantic-CC 深度分析（Marin×Common Crawl：生成式策展 GC，17.1T，arXiv 2612.02061）
 
-> 收录：2026-12-05 首期快报核心命中，2026-12-07 用户裁定入库 **#188 T2 [高价值]** 素材级+深读。一手源：arXiv 2612.02061（v1 2026-12-01，全文 HTML 通读）+ GitHub `marin-community/atlantic-cc`（11-03 建，端到端复现仓）+ HF `commoncrawl/atlantic-cc-v1.0`（12-04 落，官方 org 托管）。
+> 收录：2026-12-05 首期快报核心命中，2026-12-07 入库 **#188 T2 [高价值]** 素材级+深读。一手源：arXiv 2612.02061（v1 2026-12-01，全文 HTML 通读）+ GitHub `marin-community/atlantic-cc`（11-03 建，端到端复现仓）+ HF `commoncrawl/atlantic-cc-v1.0`（12-04 落，官方 org 托管）。
 > 班底：Michael J. Ryan / William Held / Suhas Kotha / Yejin Choi / Diyi Yang / **Percy Liang**——斯坦福 CRFM+Marin 主线（Marin 数据工程的兑现之作）。
 
 ## 1. 一句话定位
@@ -62,7 +62,7 @@
 
 ## 8. 参考地位与 watch
 
-- **T2 [高价值] 素材级**（12-07 用户裁定）：CRFM/Marin 强班底+全开源可复现+17.1T 工业规模——综合权衡可信度高；但**新文条款压素材级**（无 venue、无第三方采用/复现，repo 10★/数据首日）。
+- **T2 [高价值] 素材级**（2026-12-07 定级）：CRFM/Marin 强班底+全开源可复现+17.1T 工业规模——综合权衡可信度高；但**新文条款压素材级**（无 venue、无第三方采用/复现，repo 10★/数据首日）。
 - **触发器**：① 第三方采用/独立复现（语料被用于训练他模型）；② venue 落地；③ **Nemotron-CC 阵营回应**（NVIDIA 侧同类方法或反驳）；④ GC 规格家族扩散（他厂写 NL spec 策展）；⑤ 36T 级训练实测兑现。
 - 效果数字纪律：13.5×/1.3×/12.9%/7.6-14.6% 均自报受控口径（同池同配权协议下），可引其**相对结论**与协议设计，绝对数字按素材级。
 

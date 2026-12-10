@@ -49,7 +49,7 @@ avg **53.9**；2B 级对手：LFM2.5-2.6B 33.2 / Qwen3.5-2B 28.0 / Gemma-4-E2B-i
 
 ## 3. 对用户的核心价值：Base vs Midtrain Diff 定标实验
 
-> **⚠️ 用户决策（2026-09-11）：此 diff 实验不做**——工程成本（下载接入两个 5GB checkpoint + 适配评测管线）与收益不匹配。改为零成本静态定标：直接引用 #101 UltraData decay verification 数字（1.2B + 100B L3 数据 → MATH500 37.02、英数码全涨）作为"≈用户规模 + 50× 预算 + 顶层质量数据"的增益上限参照。以下实验设计仅存档备查。
+> **⚠️ 决策（2026-09-11）：此 diff 实验不做**——工程成本（下载接入两个 5GB checkpoint + 适配评测管线）与收益不匹配。改为零成本静态定标：直接引用 #101 UltraData decay verification 数字（1.2B + 100B L3 数据 → MATH500 37.02、英数码全涨）作为"≈用户规模 + 50× 预算 + 顶层质量数据"的增益上限参照。以下实验设计仅存档备查。
 
 **设计**：下载 MiniCPM5-2B-Base 与 MiniCPM5-2B-Midtrain（BF16 各约 5GB，HF 直连被墙须走镜像站），用用户现有 STEM accuracy 评测管线（nanochat 直评 accuracy，无需 SFT）同协议评测两个 checkpoint。
 

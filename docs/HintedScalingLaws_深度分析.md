@@ -10,7 +10,7 @@
 | **arXiv** | 2611.02270（2026-11-01 v1，无 venue；**有代码+数据** `tatsu-lab/hinted-scaling-laws`，9★、2026-10-31 建、无 license 标注——总表原行"无代码"已修正） |
 | **机构** | Stanford（van Adrichem†/Bailey†/Kuditipudi†/Ye/Band/Ahmed/**Duchi**/**Liang**/**Hashimoto**——tatsu-lab=Hashimoto 组，Marin/Delphi 生态班底） |
 | **关注度** | v1 一周；新文条款下暂只计开源不计采用（代码已放） |
-| **梯队** | T2 [新发现]（2026-11-09 录入裁定：测量层新原语） |
+| **梯队** | T2 [新发现]（2026-11-09 录入定档：测量层新原语） |
 
 ## 一句话
 

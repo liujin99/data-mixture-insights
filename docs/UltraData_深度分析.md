@@ -33,7 +33,7 @@ L0-L4 分层数据管理框架（按数据纯度与管理成本分层、跨训�
 | L3 Refined | 结构化推理、显式教学意图 | 重写/合成/人工精修 | **MidTraining + SFT + RL** |
 | L4 Organized | 可信可验证的结构化知识 | 编排+事实验证（KG/DB） | RAG/下游 |
 
-核心主张（论文原话）："strategically deploying valuable data at critical training moments – such as mid-training phases or annealing stages"——数据价值须与出场时机匹配；高质量数据贵，应部署在边际收益最大的关键时刻。**框架显式把 L2/L3 指派给 mid-training**，这是对用户"中训练取什么数据"问题最直接的工业级回答。
+核心主张（论文原话）："strategically deploying valuable data at critical training moments – such as mid-training phases or annealing stages"——数据价值须与出场时机匹配；高质量数据贵，应部署在边际收益最大的关键时刻。**框架显式把 L2/L3 指派给 mid-training**，这是对"中训练取什么数据"问题最直接的工业级回答。
 
 ## 2. UltraData-Math 三层构造细节
 
