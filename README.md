@@ -58,11 +58,11 @@ data-mixture-insights/
 
 > **判断准则：工业级模型真正在使用的配比方法**——先不管创新性，主打生产采用证据；方法优先于数字（数字不跨厂迁移、方法才迁移，有无数字不影响入选），且须出自能力可信的模型。参照它们可能不是最优，但不会差到哪里去，远比"为发 paper 而做的研究"可靠（后者存在美化可能）。
 
-| 席 | # | 论文 | 机构 | Venue | 一句话核心 |
+| 席 | # | 来源 | 机构 | Venue | 一句话核心 |
 |---|---|------|------|-------|-----------|
 | ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产，披露密度天花板 |
 | ② | 160+161 | **Nemotron 3.5 Super/Lightning + Singhal Recipe** | NVIDIA | Tech Report (2026.10, 2610.38095) + arXiv 2610.22019 | 首个量化配方全公开的工业级 agentic 中训练：域数据 ~75%+**PT 回放 20%**（40% 无增益消融）+轨迹封顶 10-15%+SFT 桥评测 |
-| ③ | 74 | **定比例=业界事实"手调"** + CLIMB | NVIDIA 等 | NeurIPS 2025 | **无一家头部披露用自动搜索定生产配比**——手调+消融+护栏+桥；CLIMB=唯一开源搜索参考（方法未进自家生产线） |
+| ③ | 74 | **Nemotron-CLIMB** | NVIDIA | NeurIPS 2025 | 唯一开源可复现的配比搜索参考：ClimbLab 1.2T 语义聚类+迭代搜索出 ClimbMix 400B（策展资产直接消费）、优于 DoReMi/RegMix；**第三方采用实证**：Karpathy nanochat 用 ClimbMix 做预训练，实测明确优于 FineWeb-Edu 基线；**注记**：搜索方法未进自家生产线（Nemotron 生产配比=手调+消融） |
 | ④ | 73 | **MAI-Thinking-1** | Microsoft AI | Tech Report (2026.08) | 千 proxy 实证 rank non-invariance（"proxy 排名不可信"最强工业证据）+memorization-aware 重复上限+完整配比表 |
 | ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
 | ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源 |
@@ -73,7 +73,7 @@ data-mixture-insights/
 
 ### T1 高可信度 + 高价值（可信度按准则 1–4 **综合裁定**——定理级 / 工业规模 / 强机构+强 venue / 完全开源+社区采用诸因素**同时权衡**、通常需多项强支撑；**且**直接命中场景）
 
-| # | 论文 | 机构 | Venue | 一句话核心 |
+| # | 来源 | 机构 | Venue | 一句话核心 |
 |---|------|------|-------|-----------|
 | 01 | **Phase Transitions in Data Mixing** | 清华 | NeurIPS'25 Spotlight | **[高价值/重要]** 配比存在相变：STEM 知识获取在阈值处突变（r_thres∝M^(-α)），不是平滑曲线能外推的——本库"小 proxy 预测不了涌现"的理论根基 |
 | 03 | Scaling Laws for Optimal Data Mixtures | Apple | arXiv (2025.07, 2507.09404) | 把域配比与 loss 的关系做成参数化 scaling law、可外推可跨模态——"用拟合曲线代替扫配比"路线的代表 |
@@ -100,7 +100,7 @@ data-mixture-insights/
 
 ### T2 高相关（未全达 T1 准入）
 
-| # | 论文 | 机构 | Venue | 一句话核心 |
+| # | 来源 | 机构 | Venue | 一句话核心 |
 |---|------|------|-------|-----------|
 | 11 | DataMan | 阿里 Qwen | ICLR'25 | 给数据打"能力说明书"（14 维质量/能力标注、447B tokens）——质量信号的工业化标注体系 |
 | 12 | UtiliMax / MEDU | Meta FAIR | arXiv | token 计数当配比基线：200× 加速且不输学习式方法——"先试简单方法"的实证代表 |
@@ -163,7 +163,7 @@ data-mixture-insights/
 
 ### T3 方向参考（综述 / 假说 / 场景错位 / 待验证）
 
-| # | 论文 | 机构 | Venue | 一句话核心 |
+| # | 来源 | 机构 | Venue | 一句话核心 |
 |---|------|------|-------|-----------|
 | 02 | Mixture Scaling Under Constraints | Apple | arXiv | 数据受限（预算约束）场景下的配比 scaling law |
 | 05 | Data Mixing Laws | 复旦 | ICLR'25 | 嵌套 scaling law 两层拟合（域内+域间）建模配比——配比 scaling law 路线的奠基工作 |
@@ -249,7 +249,7 @@ data-mixture-insights/
 
 ### T4 轴外相关或初步工作
 
-| # | 论文 | 机构 | Venue | 一句话核心 |
+| # | 来源 | 机构 | Venue | 一句话核心 |
 |---|------|------|-------|-----------|
 | 51 | **Nexus: Same Loss, Better Downstream** | 清华+字节跳动 Seed | arXiv (2026.4) | **[高价值/轴外]** 同一 pretraining loss GSM8K 差 15 分：优化器收敛到 close minimizer 自动平衡欠优化域——val_loss 不充分的终极证明；与配比正交可叠加 |
 | 52 | **Why Larger Models Learn More** | U Chicago+Apple+Anthropic | arXiv (2026.5) | **[新发现]** 容量竞争：小模型把容量分给高频域、牺牲稀有复杂域——"为什么小 proxy 学不了 STEM"的机制 |
