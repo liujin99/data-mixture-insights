@@ -62,7 +62,7 @@ data-mixture-insights/
 |---|---|------|------|-------|-----------|
 | ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产，披露密度天花板 |
 | ② | 160+161 | **Nemotron 3.5 Super/Lightning + Singhal Recipe** | NVIDIA | Tech Report (2026.10, 2610.38095) + arXiv 2610.22019 | 首个量化配方全公开的工业级 agentic 中训练：域数据 ~75%+**PT 回放 20%**（40% 无增益消融）+轨迹封顶 10-15%+SFT 桥评测 |
-| ③ | 74 | **Nemotron-CLIMB** | NVIDIA | NeurIPS 2025 | 唯一开源可复现的配比搜索参考：ClimbLab 1.2T 语义聚类+迭代搜索出 ClimbMix 400B（策展资产直接消费）、优于 DoReMi/RegMix；**第三方采用实证**：Karpathy nanochat 用 ClimbMix 做预训练，实测明确优于 FineWeb-Edu 基线；**注记**：搜索方法未进自家生产线（Nemotron 生产配比=手调+消融） |
+| ③ | 74 | **Nemotron-CLIMB** | NVIDIA | NeurIPS 2025 | 唯一开源可复现的配比搜索参考：ClimbMix 400B 策展资产直接消费；Karpathy nanochat 采用，实测明确优于 FineWeb-Edu；**注记**：搜索未进自家生产线（生产配比=手调+消融） |
 | ④ | 73 | **MAI-Thinking-1** | Microsoft AI | Tech Report (2026.08) | 千 proxy 实证 rank non-invariance（"proxy 排名不可信"最强工业证据）+memorization-aware 重复上限+完整配比表 |
 | ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
 | ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源 |
