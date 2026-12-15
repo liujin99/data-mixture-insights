@@ -57,6 +57,10 @@
 - **InfiEPFlow**（12-04 落）+ **FullOPD**（12-05，见 §4）——**承诺超额兑现**（FullOPD 系未承诺的赠品）。
 - 承诺对账（12-01 机器之心口径"清洗后训练数据+InfiEPFlow+InfiGrow 工具包 12 月上旬"）：**全部兑现**（数据 12-03、工具 12-03→12-07）；但注意数据侧仍为**部分放出**（~308B/13.36T）+ NC 协议不变。
 
+**2026-12-15 补：InfiX-V1-preview 后训练模型发布（12-10）与 arXiv 版本核查**
+- `InfiX-ai/InfiX-V1-preview`（12-10 13:06 建仓、12-11 微更，MIT）：V1-base 的后训练 chat 版，权重 MXFP4（124 分片 + dflash 模块；路由专家 MXFP4、非专家 BF16）。三阶段后训练管线（README 复述 TR 既有内容，无新披露）：Domain SFT（thinking/non-thinking 混合，分化 General Task/General Agent/Code Agent 三 mixture）→ Specialist RL（数学/代码/STEM/指令跟随/聊天/写作/双 agent 八域专家教师）→ Model fusion（SFT checkpoint 合并初始化统一学生 + 全词表 MOPD 融合冻结教师）。发布 5 天 7 下载/9 likes（12-15 复查）——社区牵引维持低位，与 §5 席位提名撤回时的牵引评估一致；chat 权重落地使自报 IPC 数字首次具备第三方可评通道（模型可信度轴待观察）。
+- arXiv 2611.41324 版本核查（v1 11-30 / v2 12-02 / v3 12-07）：三版同尺寸重传，50 页与 §3/§4 关键章节地标（InfiCoScale/Linear Switching/Global Shuffling/MOPD）不变——无内容增量迹象；API 2026-12-15 时间戳系元数据触碰非新版本。
+
 ## 6. 库内连线汇总（九处+）
 
 1. **数据随容量走 ↔ 星辰直播"架构×长短配比新轴"**（11-28 口述）同轴正向工业案例；
