@@ -163,7 +163,7 @@
 - **LightGBM（literal RegMix）= 弱基线**，留着当对照
 - **生产代理是 DSP**：手写结构参数化模型（benefit/饱和/penalty 三段式 + epoch/exposure 特征），uncheatable BPB 上 OOF Spearman **0.914**
 - **反例（#6326）**：MDE 式 900 列特征工程只有 **0.86**——那些特征本质是权重的重参数化（有效秩 ≈22 ≈ 混合几何本身），**加列不加信息**
-- **60M→300M identity transfer Spearman 仅 0.777**（swarm-transfer-calibration.md）——proxy 跨尺度名次不可靠的**第三个独立来源**（前两个：Proxy Reliability #10、Marin 60M@22% 进度 0.298）；用户"400M 结论上 1.5B 前须中间验证点"规矩再加一票
+- **60M→300M identity transfer Spearman 仅 0.777**（swarm-transfer-calibration.md）——proxy 跨尺度名次不可靠的**第三个独立来源**（前两个：Proxy Reliability #10、Marin 60M@22% 进度 0.298）；与本项目既有规矩（400M 结论上 1.5B 前须中间验证点）一致，再加一票
 - **GP 不在"预测更准"赛道**（qsplit240 的生产预测器里没有它），它只在两个必须不确定性的地方出现：BO 采集（初始配比选择）与跨 campaign 迁移（#8633）；注意标准核的 GP 同样是平滑的，**不解决相变形状问题**
 
 **启发**：数据少（~240）噪声大时，把理论结构（饱和/惩罚）手工写进公式打赢自由度大的黑盒——与本项目 InfoLaw/#27/#05 参数化定律流派同向；RegMix 的 LightGBM 代理失败多了一层解释（树模型在少样本噪声场景+外推任务上天生吃亏）。

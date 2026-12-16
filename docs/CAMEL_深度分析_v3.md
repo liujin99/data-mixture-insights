@@ -525,9 +525,9 @@ Phase Transitions 作者：
 
 ## 九、总结
 
-CAMEL 是目前索引中**最直接对应用户场景**的论文：
+CAMEL 是目前索引中**最直接对应本项目场景**的论文：
 
-1. **明确 mid-training** — 与用户完全一致
+1. **明确 mid-training** — 与本项目场景完全一致
 2. **loss-to-benchmark 映射** — 直击 val_loss→benchmark gap 痛点
 3. **容量分配解释 proxy 失效** — R_math ≠ R_know，不同域容量分配不成比例
 4. **55B-A1.2B 验证** — 最大规模验证

@@ -67,14 +67,14 @@ avg **53.9**；2B 级对手：LFM2.5-2.6B 33.2 / Qwen3.5-2B 28.0 / Gemma-4-E2B-i
 
 ### 4.1 场景匹配度
 - **同规模区**：非嵌 1.98B ≈ 用户 1.5B（1.3×）
-- **同阶段定义**：mid-training 职能=强化目标能力+适配目标分布，与用户 continual pre-training（STEM 强化）同构；base（WSD）→ mid → post 三段式与用户"基座已定、中训练独立"结构对应
+- **同阶段定义**：mid-training 职能=强化目标能力+适配目标分布，与用户 continual pre-training（STEM 强化）同构；base（WSD）→ mid → post 三段式与本项目基座已定、中训练独立的结构对应
 - **同数据生态**：UltraData 家族（#101）与 ClimbLab/Nemotron（#74）同源竞品；#84 Puro-2B 已验证 UltraData-Math 在 2B 级的使用
 - **同目标域**：math/code 是 mid-training 强化主目标，与用户 STEM 主成分重合
 
 ### 4.2 可迁移洞察（按价值排序）
 1. **T1 - Diff 定标实验**（§3 详述）：公开生态唯一可精确测量"工业级 2B mid-training 前后 STEM accuracy 增益"的机会；零训练成本，一次评测换来用户 1.8B 中训练的期望收益锚点。
 2. **T2 - mid-training 作为独立阶段的工业确认**：OpenBMB 把 Midtrain 单独 checkpoint 化发布，与 #101 框架（L2/L3 指派给 mid-training）互相印证——中训练取高层级数据、独立成阶段是头部团队的工程共识，不是学术虚构。
-3. **T2 - mid-training 语料构成参照**：目标域（UltraData-Math/Code，L2/L3 级）+ 通用高质量（Ultra-FineWeb/UltraX，L2 级）混合——与用户"70% STEM 高质量 + 30% 通用高质量"结构同族；间接支持用户 STEM 池取 L2/L3 级、通用池取 L2 级的分层取数策略。
+3. **T2 - mid-training 语料构成参照**：目标域（UltraData-Math/Code，L2/L3 级）+ 通用高质量（Ultra-FineWeb/UltraX，L2 级）混合——与本项目 70% STEM 高质量 + 30% 通用高质量的结构同族；间接支持用户 STEM 池取 L2/L3 级、通用池取 L2 级的分层取数策略。
 4. **T3 - 评测定标时的扣减意识**：官方公布的 AIME 86.5/MATH-500 94.6 含 RL+OPD（+10.96 avg）；任何用 MiniCPM5 数字给自己定标的场合都必须先扣 post-training 增益，否则严重高估中训练收益。
 
 ### 4.3 不可直接迁移

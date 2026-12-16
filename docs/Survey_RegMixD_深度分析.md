@@ -97,7 +97,7 @@ w_i^t = w_i^{t-t_update} · exp(V_i^t) / Σ_j w_j^{t-t_update} · exp(V_j^t)
 #### 挑战 3: Loss 指标 vs 任务表现
 - **最关键的发现**：大多数方法找到的最优权重**只比 uniform sampling 略好**（Jiang et al. 2024），甚至**不如 uniform sampling**（Chen et al. 2024）
 - 这直接质疑了整个 data mixture 领域的价值主张
-- **对 QuaDMix 的启示**：这与用户观察到的 "QuaDMix < quality-top-k" 高度一致。复杂优化可能确实在 loss 空间有效，但在任务表现空间无效
+- **对 QuaDMix 的启示**：这与本项目观察到的 QuaDMix < quality-top-k 现象高度一致。复杂优化可能确实在 loss 空间有效，但在任务表现空间无效
 
 ### A.7 可信度评估
 
@@ -276,7 +276,7 @@ Survey 建议用 loss trajectory 作为样本特征进行聚类，发现更细�
 
 ### C.3 Survey 挑战 3 的深层含义
 
-Survey 指出"最优权重只比 uniform 略好甚至更差"，这与用户观察到的 "QuaDMix < quality-top-k" 高度一致。可能的解释：
+Survey 指出"最优权重只比 uniform 略好甚至更差"，这与本项目观察到的 QuaDMix < quality-top-k 现象高度一致。可能的解释：
 
 1. **Loss 空间 vs 任务空间的不一致**：在 proxy loss 空间找到的最优解，在下游任务空间不是最优
 2. **搜索空间过大**：198 维搜索空间中，LightGBM 的预测精度随维度指数下降

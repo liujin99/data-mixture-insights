@@ -29,7 +29,7 @@
 
 ## 实验设置（对用户最关键的部分）
 
-- **设定=持续预训练（CPT）**：62M/350M/1B 基座先在 **10T tokens** 上 phase-1 预训练（自认过训练、WSD 调度——选 WSD 正是为了能在 stable 段任意恢复、把配比研究放 decay 段），然后在 **40B tokens** 上做 CPT 搜配比。**与用户"ClimbLab 基座 + 1.8B tokens 中训练"结构同构（CPT 预算 1/22）**
+- **设定=持续预训练（CPT）**：62M/350M/1B 基座先在 **10T tokens** 上 phase-1 预训练（自认过训练、WSD 调度——选 WSD 正是为了能在 stable 段任意恢复、把配比研究放 decay 段），然后在 **40B tokens** 上做 CPT 搜配比。**与本项目 ClimbLab 基座 + 1.8B tokens 中训练的结构同构（CPT 预算 1/22）**
 - 优化目标：PIQA/ARC_E/HellaSwag 三任务 val 集；在全部 8 任务上评（跨任务泛化）；MMLU 5-shot 其余 0-shot
 - 训练：AdamW、LR 5e-5（stable）→1e-5（anneal）、batch 2M tokens、256×H100
 - **成本**：单 proxy 45 GPUh；target 6400 GPUh；112 次搜索 ≈ 5040 GPUh ≈ **0.8× target 训练成本**
