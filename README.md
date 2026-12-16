@@ -2,7 +2,7 @@
 
 LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 199 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 200 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -30,7 +30,7 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 73 个：论文总表.md（全 199 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 公开表述规范.md + 更新日志.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 73 个：论文总表.md（全 200 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 公开表述规范.md + 更新日志.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -48,7 +48,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 199 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 200 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -289,6 +289,7 @@ data-mixture-insights/
 | 199 | **How to Train Long-Context Language Models (Effectively)** | 普林斯顿 | arXiv 2410.02660（2024.10；⚠️时效出窗） | LC 数据配比与评估纪律一手（#193 §7 主源）：SFT 后+下游任务评估（ppl/NIAH 不可用）、100% 长数据<60%、短流定数学、短 context MT 毁 LC+15% base 权重合并修复——M4 1M 第三方检验框架 |
 | 200 | **Data Engineering for Scaling Language Models to 128K Context** | 爱丁堡/MIT-IBM | arXiv 2402.10171（2024.02；⚠️时效出窗） | "能力是解锁不是装入"+NIAH 对训练长度范围过拟合（100M→5B 峰值→10B 回落）——LC 线机制层一手，与 #199 互补 |
 | 201 | **Physics of LLM Part 3.1/3.3（知识存储与容量）** | Meta（Allen-Zhu & Li；Part 4.2=#179 同系列） | arXiv 2309.14316+2404.05405（2023.09/2024.04；⚠️时效出窗） | 知识注入多样性（改写 9.7→96.6）+**回放不占容量**（2 bit/param、高熵垃圾 20×、provenance token 20×→2×）——#193 回放三层闭环容量层支柱；定律/机制层豁免、数字层历史锚点 |
+| 203 | **Language Denoising Objectives Extend the Value of Limited Data** | Cornell（Weinberger 组） | **NeurIPS 2026**（arXiv 2612.16107，2026.12） | **[有意思]** CLM 补去噪目标（span masking、每遍重采样破坏位置）抗重复过拟合：过拟合减少近半、单 epoch 代价可忽略，同数据可训更多轮达更低 loss；**小域语料在预训练或中训练重复时增益穿透下游数学推理**——重复轴的目标函数层解法（与数据层少重复互补，#13/#123/#124/#125）；改训练目标非数据构成、不产出配比数字、学术源半权（详 [论文总表](docs/论文总表.md)） |
 
 ## Takeaway
 
