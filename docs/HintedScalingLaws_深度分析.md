@@ -1,6 +1,6 @@
 # Hinted Scaling Laws 深度分析（#147，T2 [新发现]）
 
-> 2026-11-09 深读（深读队列 2/3，T2 优先）。用户场景：门3（loss→accuracy）测量层——3B-A1 验证档的 STEM accuracy 读数 + r-scan 配比候选排名。本文不改训练、只改**评测协议**：把 benchmark 变成难度连续谱，让小模型打出非零、可外推的分。全文 HTML 已核（arXiv 2611.02270v1）。
+> 2026-11-09 深读（深读队列 2/3，T2 优先）。本项目场景：门3（loss→accuracy）测量层——3B-A1 验证档的 STEM accuracy 读数 + r-scan 配比候选排名。本文不改训练、只改**评测协议**：把 benchmark 变成难度连续谱，让小模型打出非零、可外推的分。全文 HTML 已核（arXiv 2611.02270v1）。
 
 ## 基本信息
 
@@ -62,7 +62,7 @@
 4. **成本结构**：预测用法需小模型全 H 阶梯×多 rollout（小模型便宜，可接受）；排名用法定义上省 5×；但 hint 需参考解（GSM8K 现成、AIME/HLE 需生成+防泄漏——附录 B 两段式制作）
 5. **门3 定位清醒**：hinting 不解决"loss→该配什么数据"，只解决"accuracy 在小尺度可测"——是测量层原语，配比决策仍需 3BA1 式受控实验
 
-## 对用户场景的落地推演
+## 对本项目场景的落地推演
 
 **（a）r-scan 的 accuracy 读数协议（最直接）**：3B-A1 验证档扫 r 时，小/中模型在 MATH500/AIME 级 benchmark 上近零——现在有两条读数路线：① **hinted 读数**：GSM8K 级用现成参考解做 truncation/masking 阶梯（每 r 臂扫 H∈{0,...,1}，10 rollouts/题），读"hinted accuracy 曲线族"做配比间的**排名**（hint-prior，单 rollout≈5 rollout 判别力）；② **外推读数**：若要预测更大档（7B/15B）的 unhinted 分，用 floored sigmoid 联合律在梯子小档+全 H 上拟合——Delphi 的 0.2% 算力收敛点是"多小的验证档能支撑多远外推"的定量参照
 - **协议细节**：λ=8、混合 H̄、z 分数加权可直接抄（代码开源）；参考解须做防答案泄漏改写（附录 B 协议）

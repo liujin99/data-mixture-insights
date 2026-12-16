@@ -1,6 +1,6 @@
 # MergeMix 深度分析（#130，T1 [高价值]）
 
-> 2026-10-13 录入当日深读。用户场景：1.5B dense / ClimbLab 基座 CPT / 1.8B tokens / r=0.7 / 400M proxy 线 / N=1-2。本文聚焦"机制精确含义 + 证据质量 + 用户版落地方案"。
+> 2026-10-13 录入当日深读。本项目场景：1.5B dense / ClimbLab 基座 CPT / 1.8B tokens / r=0.7 / 400M proxy 线 / N=1-2。本文聚焦"机制精确含义 + 证据质量 + 本项目版落地方案"。
 
 ## 基本信息
 
@@ -58,10 +58,10 @@ Taylor 展开对比两条轨迹的终点参数：
 - **静态够用**：50% 训练进度处用中间 checkpoint 重搜配比 ≈ 初始结果——"最优配比是 mid-training 任务的稳定内在属性"，一次静态搜索足够（与 #36/#66 动态线张力：那些是预训练全程设定，这是短 mid-training 阶段）
 - **math 最优点在混合区不在纯 math**：code 地形正交（最优≈纯域），math 最优需要 math+SFT+web 协同（"推理是复合能力"）——r<1.0 证据链新成员（连 #113/#14/§28）
 - **层级搜索**：4 粗域→16 细簇（Math 细分 Web Math/Math QA/Synthetic Study Notes/Formal Math；Web 细分 EN/CN/Books/Wikipedia/Academic Papers），top-down 先粗后细，全自动〈MM,MM〉超全手工
-- **AdamW**（β₁=0.9/β₂=0.95/wd=0.1）——与用户 nanochat-npu 栈同优化器（#126 是 Muon，此篇迁移条件更好）
+- **AdamW**（β₁=0.9/β₂=0.95/wd=0.1）——与本项目 nanochat-npu 栈同优化器（#126 是 Muon，此篇迁移条件更好）
 - **恒定 LR+merge 最佳 16 checkpoints 模拟 annealing**（WSM schedule）——merge 不只用于搜索，还用于模拟退火段
 
-## 对用户场景的落地推演（Mini-MergeMix 草稿）
+## 对本项目场景的落地推演（Mini-MergeMix 草稿）
 
 **可行性**：task arithmetic 是 dense 模型起家的技术（Wortsman model soups 一系），MoE 非必要条件。
 
@@ -76,7 +76,7 @@ Taylor 展开对比两条轨迹的终点参数：
 - **域间速度不平衡=忠实复制而非失真**：真混合训练的更新 Σλ_k·g_k 同样被快域主导，merge 一阶项与它逐项相等——"快域推得猛"不是 merge 引入的偏差（由 12 配比 ρ>0.9 端到端背书）
 - 专家必须短（二阶交叉项误差随专家 token 数增长）——1.26B math 预算全喂专家违反设定
 - 绝对分数偏低（专家欠训练），保的是**排序**不是终点性能——只可用于搜索，不可用于最终评估
-- 8B→16B（2×）成功 vs #73 MAI rank non-invariance 反例：用户 400M→1.5B（3.75×）落在两者之间，无先验保证；Mini-MergeMix 在 1.5B 本尊上做则**回避**了这一问题（这是它相对 400M proxy 线的结构优势）
+- 8B→16B（2×）成功 vs #73 MAI rank non-invariance 反例：本项目 400M→1.5B（3.75×）落在两者之间，无先验保证；Mini-MergeMix 在 1.5B 本尊上做则**回避**了这一问题（这是它相对 400M proxy 线的结构优势）
 - 100× 是工业成本结构（省 10 次全量 run）；N=1-2 本来不做全量搜索，收益换算不能直接搬
 - ⚠️ 无 venue、评测为内部 benchmark、MoE 栈（方法对 dense 适用但未在他们文中验证）
 
@@ -93,7 +93,7 @@ Taylor 展开对比两条轨迹的终点参数：
 
 ## 可信度评估（准则）
 
-- **①规模**：8B/16B MoE（active 1.4B≈用户锚点）+2T 预训练+200B mid-training+12 配比真训对照——**过线**（工业级）
+- **①规模**：8B/16B MoE（active 1.4B≈本项目锚点）+2T 预训练+200B mid-training+12 配比真训对照——**过线**（工业级）
 - **②机构**：人大高瓴+蚂蚁（Wayne Xin Zhao/Jun Zhou 班底）——**过线**
 - **③关注度**：无 venue（ICML 模板）、引用 8/高影响 2（9 个月）——中等，方法论文无 venue 是主要保留
 - **证据纪律**：12 配比真训保真验证（ρ>0.9）强于多数工业 TR

@@ -44,9 +44,9 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 | Code | 7.9% | 11.5% | 相对提升 |
 | SFT/指令 | 0% | 1.3% | 新引入 |
 
-- **与 MobileLLM-R1 同构的 P1→P2 模式**（广覆盖→目标域倾斜→尾段引入指令数据），但 Puro 的目标域是 Math（用户是 STEM 整体）。
-- 组件级（Table 20 摘要）：English 主力是 **Nemotron-CC-v2 HQ（P1 107.5B→P2 448B，最大单一组件）**——与用户 ClimbLab 同属 NVIDIA Nemotron 数据生态；Math 主力是 **UltraData-Math（P2 118.3B）**+ MegaMath-Web-Pro 13.5B + OpenWebMath 13.2B；Code 主力 MegaMath-Code 42.8B。
-- 2B 模型 1.4T tokens = **700 TPP（每参数 token 数），过训练数据充裕区**（与用户 ClimbLab TPP≈800 同区）；Phase 2 数据基本单遍（TPP≈1），与用户中训练 TPP≈1.2 同构。
+- **与 MobileLLM-R1 同构的 P1→P2 模式**（广覆盖→目标域倾斜→尾段引入指令数据），但 Puro 的目标域是 Math（本项目是 STEM 整体）。
+- 组件级（Table 20 摘要）：English 主力是 **Nemotron-CC-v2 HQ（P1 107.5B→P2 448B，最大单一组件）**——与本项目 ClimbLab 同属 NVIDIA Nemotron 数据生态；Math 主力是 **UltraData-Math（P2 118.3B）**+ MegaMath-Web-Pro 13.5B + OpenWebMath 13.2B；Code 主力 MegaMath-Code 42.8B。
+- 2B 模型 1.4T tokens = **700 TPP（每参数 token 数），过训练数据充裕区**（与本项目 ClimbLab TPP≈800 同区）；Phase 2 数据基本单遍（TPP≈1），与本项目中训练 TPP≈1.2 同构。
 
 ## 3. Proxy 基准协议（§3.6.1 + 附录 I，proxy 可靠性主题的一手素材）
 
@@ -84,7 +84,7 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 | 模型 | 预训练/中训练权重平均 | 核实结果 |
 |---|---|---|
 | **DeepSeek-V3** | ✅ **预训练 EMA** | 论文明确：CPU 中异步维护参数 EMA（每步更新，零额外显存/时间开销），用于"早期估计 LR 衰减后的模型性能" |
-| **OLMo 2** | ✅✅ **中训练 Checkpoint Soups（§4.5）** | 7B：最终高质量混合独立 anneal **3 次×50B tokens**（各不同随机数据顺序）→ 平均 3 个模型；13B/32B：3×100B+1×300B → 平均 4 个。动机原文："get the most out of this high-quality data, and to find a better local minimum"。**恰在 mid-training 阶段，与用户场景直接对口** |
+| **OLMo 2** | ✅✅ **中训练 Checkpoint Soups（§4.5）** | 7B：最终高质量混合独立 anneal **3 次×50B tokens**（各不同随机数据顺序）→ 平均 3 个模型；13B/32B：3×100B+1×300B → 平均 4 个。动机原文："get the most out of this high-quality data, and to find a better local minimum"。**恰在 mid-training 阶段，与本项目场景直接对口** |
 | Gemma 3 | 仅后训练 ✅ | weight-averaged reward models/policies（WARP，Ramé 等）；预训练无 |
 | Llama 3 | ❌ | 92 页全文检索无权重平均（有**数据 annealing**——高质量数据收尾，数据侧技巧非权重侧） |
 | Qwen2.5 | ❌ | 全文检索无 |
@@ -104,7 +104,7 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 
 **⚠️ Contamination 混杂（作者自己承认）**：课程后段数据可能含 benchmark 污染，部分优势可能源于此；但 post-training 后优势仍在（+1.77/+2.02/+1.59 pp），"仅靠污染难以解释持续改进"；语料级污染审计缺失，留作未完成工作。
 
-## 5. Post-Training Case Study（§5，对用户最有价值的实验设计）
+## 5. Post-Training Case Study（§5，对本项目最有价值的实验设计）
 
 **问题**：两个预训练 endpoint（uniform vs curriculum/CMA）最终 loss 相近、架构数据源相同，但内部状态不同——**差异是否在相同 SFT 后仍持续？**
 
@@ -116,7 +116,7 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 
 分析协议亮点：GSM8K 用 IoU 分解（共享解集 vs 单侧独有）区分真实能力差与格式效应；显式答案抽取失败单独检查。
 
-**对用户场景的意义**：这是"**预训练数据配方的好处能否穿透 post-training 存活**"的受控实验——大多数配比论文只报预训练终点，Puro 证明了课程优势在匹配的 SFT 后仍持续且跨域迁移。用户的中训练配方决策同样应以此为评估标准（SFT 后 STEM accuracy，而非中训练终点 loss）。
+**对本项目场景的意义**：这是"**预训练数据配方的好处能否穿透 post-training 存活**"的受控实验——大多数配比论文只报预训练终点，Puro 证明了课程优势在匹配的 SFT 后仍持续且跨域迁移。本项目的中训练配方决策同样应以此为评估标准（SFT 后 STEM accuracy，而非中训练终点 loss）。
 
 ## 6. 成本缩放律（Puro Cost Scaling Law）
 
@@ -128,23 +128,23 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 ## 7. 与本项目的系统关联
 
 ### 7.1 场景匹配度
-- **同规模**：2B 稠密（Qwen2-1.5B 架构）≈ 用户 1.5B
-- **同数据生态**：主力组件 Nemotron-CC-v2（English）/UltraData-Math（Math）与用户 ClimbLab（Nemotron-CLIMB）同源
-- **同 TPP 区**：700 TPP 过训练区（≈ClimbLab 800）；Phase 2 单遍 ≈ 用户中训练 TPP 1.2
-- **同目标结构**：P1 广覆盖 → P2 目标域倾斜（Math 18.3%）→ 尾段指令数据，与 MobileLLM-R1 P1→P2、用户 70% STEM 的结构可互为参照
+- **同规模**：2B 稠密（Qwen2-1.5B 架构）≈ 本项目 1.5B
+- **同数据生态**：主力组件 Nemotron-CC-v2（English）/UltraData-Math（Math）与本项目 ClimbLab（Nemotron-CLIMB）同源
+- **同 TPP 区**：700 TPP 过训练区（≈ClimbLab 800）；Phase 2 单遍 ≈ 本项目中训练 TPP 1.2
+- **同目标结构**：P1 广覆盖 → P2 目标域倾斜（Math 18.3%）→ 尾段指令数据，与 MobileLLM-R1 P1→P2、本项目 70% STEM 的结构可互为参照
 
 ### 7.2 可迁移洞察（按价值排序）
-1. **T1 - 评估指标：accuracy 直测即可，警惕的是 loss**：Puro 的"post-training 存活"实验否定的是**终点 loss**（两个配方 loss 相近但 SFT 后差 2 pp），不是"必须经过 SFT"。用户若评估/交付的就是中训练后模型，直接测 mid-training accuracy 即是正确目标指标（离最终用途最近、少一个混杂）；仅当最终管线还含 SFT/对齐时，建议**一次性**验证配方差异能穿透 SFT（Puro 证明 +1.77~2.02 pp 可穿透，非格式效应）。
-2. **T1 - 升序质量课程 + 恒定 LR 续训 + checkpoint 平均**：用户 1.8B 中训练若数据源有质量分数，可低成本套用（376 桶实现细节开源）；注意课程与 LR 调度耦合设计。大白话：课程**不改变配比只改变出场顺序**（每个源内部坏的先喂好的压轴，跨源配比在每个桶内保持）；checkpoint 平均 = 恒定 LR 下模型在极小值附近游走，6 个点平均逼近谷底中心，**必须先恒定 LR 续训再平均**（衰减轨迹上直接平均无用甚至有害）。
+1. **T1 - 评估指标：accuracy 直测即可，警惕的是 loss**：Puro 的"post-training 存活"实验否定的是**终点 loss**（两个配方 loss 相近但 SFT 后差 2 pp），不是"必须经过 SFT"。本项目若评估/交付的就是中训练后模型，直接测 mid-training accuracy 即是正确目标指标（离最终用途最近、少一个混杂）；仅当最终管线还含 SFT/对齐时，建议**一次性**验证配方差异能穿透 SFT（Puro 证明 +1.77~2.02 pp 可穿透，非格式效应）。
+2. **T1 - 升序质量课程 + 恒定 LR 续训 + checkpoint 平均**：本项目 1.8B 中训练若数据源有质量分数，可低成本套用（376 桶实现细节开源）；注意课程与 LR 调度耦合设计。大白话：课程**不改变配比只改变出场顺序**（每个源内部坏的先喂好的压轴，跨源配比在每个桶内保持）；checkpoint 平均 = 恒定 LR 下模型在极小值附近游走，6 个点平均逼近谷底中心，**必须先恒定 LR 续训再平均**（衰减轨迹上直接平均无用甚至有害）。
 3. **T2 - Proxy 分位切片协议（测量工具，非训练配置）**：q00/q25/q50/q75 窗口 + 80% 候选占比爬坡 + 统一 86B-token 基座——仅在需要**自评候选数据源**（往 ClimbMix 加/换源）时使用；直接复用现成配方（如 ClimbMix）训练时不需要。比 RegMix 式小模型从头训便宜一个量级。
-4. **T2 - 渐进分布过渡（爬坡思想向真跑的迁移）**：Puro 在 P1→P2 之间插 43.9B 过渡段（21.9B 旧数据 replay + 21.9B 新数据早期段），仅占全程 ~3-5%。用户从 ClimbLab 基座切 70% STEM 中训练时同理：开头混入部分基座分布 replay 再升 STEM 占比，避免分布突变（与 D³-MOPD 域信号调度同族思想）。**⚠️ 用户实际约束（2026-09-02 确认）**：用户当前协议是静态 70/30 全程均匀混合，且对比基线同协议——**对比实验期间不可改动**（引入混杂破坏公平性）。正确用法：把"顺序/调度"当作配比轴定论之后的独立小实验（同 70/30 总量只改时间分布，N=1 即可，赢了免费叠加输了不伤主结论）。**尺度警告**：Puro 课程收益在 960B Phase 2 验证，用户中训练仅 1.8B（500× 小），顺序效应幅度无保证。
-5. **T2 - 模型平均单独无益、须配恒定 LR 续训**：低成本消融结论，防止用户盲目套 checkpoint 平均。
+4. **T2 - 渐进分布过渡（爬坡思想向真跑的迁移）**：Puro 在 P1→P2 之间插 43.9B 过渡段（21.9B 旧数据 replay + 21.9B 新数据早期段），仅占全程 ~3-5%。本项目从 ClimbLab 基座切 70% STEM 中训练时同理：开头混入部分基座分布 replay 再升 STEM 占比，避免分布突变（与 D³-MOPD 域信号调度同族思想）。**⚠️ 本项目实际约束（2026-09-02 确认）**：本项目当前协议是静态 70/30 全程均匀混合，且对比基线同协议——**对比实验期间不可改动**（引入混杂破坏公平性）。正确用法：把"顺序/调度"当作配比轴定论之后的独立小实验（同 70/30 总量只改时间分布，N=1 即可，赢了免费叠加输了不伤主结论）。**尺度警告**：Puro 课程收益在 960B Phase 2 验证，本项目中训练仅 1.8B（500× 小），顺序效应幅度无保证。
+5. **T2 - 模型平均单独无益、须配恒定 LR 续训**：低成本消融结论，防止本项目盲目套 checkpoint 平均。
 6. **T3 - PCA 只做描述不做目标**：proxy 能力轴冲突的可视化审计方法（General-Code 对抗、Math-Chinese 对抗）。
 7. **T3 - Math 7.2%→18.3% 的倾斜幅度**：1.4T 总量的 2.5 倍相对倾斜是"够用"的参照点（但注意 Puro 无 STEM accuracy 相变维度的检验）。
 
 ### 7.3 不可直接迁移
-- **硬件/精度/优化器栈**（5090/FP8/MuonH）：与用户 NPU 环境正交；且 MuonH 与本项目记录的 Nexus 集成"Moun 不兼容"约束冲突——若用户走 Nexus 路线则不能同时用 MuonH
-- **700 TPP 大规模预训练**：用户是 continual pre-training（基座已 TPP=800），Puro 是从零
+- **硬件/精度/优化器栈**（5090/FP8/MuonH）：与本项目 NPU 环境正交；且 MuonH 与本项目记录的 Nexus 集成"Moun 不兼容"约束冲突——若本项目走 Nexus 路线则不能同时用 MuonH
+- **700 TPP 大规模预训练**：本项目是 continual pre-training（基座已 TPP=800），Puro 是从零
 - **成本缩放律**：固定 2B recipe 特定，不能外推到其他设置
 - **中英文双语**：中文 9-12% 占比是 Puro 特有约束
 
@@ -158,6 +158,6 @@ Post-training（SFT 三设置）：聚焦数学 / 放大数学 / 广泛指令（
 
 ## 9. 评估
 
-**相关性：★★★★☆**——规模、数据生态、TPP 区、P1→P2 结构四重匹配；扣一星因为其目标域是 Math（非 STEM 整体）且无相变维度。与 MobileLLM-R1 互补：R1 提供 influence 方法论与中训练配比表，Puro 提供 proxy 协议模板、课程机制与 post-training 存活实验范式。开源完整度（数据 manifests + 物化组件 + 全部代码 + 10 个 checkpoint）为 91 篇中最高之一，可作用户 1.8B 中训练的工程参照系。
+**相关性：★★★★☆**——规模、数据生态、TPP 区、P1→P2 结构四重匹配；扣一星因为其目标域是 Math（非 STEM 整体）且无相变维度。与 MobileLLM-R1 互补：R1 提供 influence 方法论与中训练配比表，Puro 提供 proxy 协议模板、课程机制与 post-training 存活实验范式。开源完整度（数据 manifests + 物化组件 + 全部代码 + 10 个 checkpoint）为 91 篇中最高之一，可作本项目 1.8B 中训练的工程参照系。
 
 **交叉引用**：#82 MobileLLM-R1（P1→P2 模式、LR confound、污染混入）、#88 Capacity-Dependent（proxy 容量 vs 学生容量）、#51 Nexus（Muon 不兼容）、#74 Nemotron-CLIMB（数据生态同源）、#70 MixtureExperiment（proxy 实验设计）、#28 LR Decay（课程-LR 耦合）。

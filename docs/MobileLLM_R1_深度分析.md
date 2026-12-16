@@ -272,16 +272,16 @@ $$\text{RankMe}(Z) = \exp\left(-\sum_{k=1}^{\min(N,K)} p_k \log p_k\right), \qua
 
 ### 6.1 场景匹配度
 
-| 维度 | 用户场景 | MobileLLM-R1 | 匹配 |
+| 维度 | 本项目场景 | MobileLLM-R1 | 匹配 |
 |---|---|---|---|
 | 模型规模 | 1.5B | 950M (22 层) | ✅ 最接近的公开报告 |
-| 中训练 token | 1.8B | 100B×2 = 200B | ⚠️ 差 100×（用户预算更紧） |
+| 中训练 token | 1.8B | 100B×2 = 200B | ⚠️ 差 100×（本项目预算更紧） |
 | 中训练性质 | continual pre-train（ClimbLab 基座上） | 预训练后中训练 | ✅ 同构 |
 | 目标域 | STEM accuracy | math/code/knowledge | ✅ 直接对应 |
 | 可复现 | 需要 | 全开源（recipe+配比+代码） | ✅ |
 | 评测 | STEM accuracy | MATH500/GSM8K/AIME | ✅ |
 
-### 6.2 对用户场景的可迁移洞察
+### 6.2 对本项目场景的可迁移洞察
 
 **① P1→P2 配比演变模式（最高价值）**
 
@@ -289,7 +289,7 @@ R1 在预训练和中训练中都采用"P1 广覆盖 → P2 向目标域倾斜"�
 - 预训练 Math：6.93% → 34.35%（含 FineMath）
 - 中训练 Math+Code：42.67% → 87.30%
 
-**对用户的启示**：1.8B tokens 中训练如果分两段，前段含通用数据，后段向 STEM 大幅倾斜。用户当前 r=0.7（70% STEM）可视为"P2 风格"的单段配比——若有机会分段，前段可降至 ~40% STEM，后段升至 70%+。
+**对本项目的启示**：1.8B tokens 中训练如果分两段，前段含通用数据，后段向 STEM 大幅倾斜。本项目当前 r=0.7（70% STEM）可视为"P2 风格"的单段配比——若有机会分段，前段可降至 ~40% STEM，后段升至 70%+。
 
 **② Influence→0 收敛判据（操作价值最高）**
 
@@ -304,7 +304,7 @@ R1 的核心可操作发现：**influence 分数分布收敛到零 = 数据被�
 
 **对退化判据的影响**：val loss 斜率停滞有同样的 confound——停滞可能是 LR 衰减或模型收敛导致的，不一定是数据耗尽。但实操上影响不大：不管停滞的原因是什么，"停滞了就切换 P1→P2 或停训"都是合理决策。只是不能把停滞**解读为**"这批数据没用了"（可能是"这个 LR 没用了"或"模型到极限了"）。
 
-**对用户的退化应用**（N=1-2 约束下无法做完整 co-evolution）：
+**对本项目的退化应用**（N=1-2 约束下无法做完整 co-evolution）：
 - 训练中定期测量 STEM val loss 的下降速率
 - loss 下降停滞 ≈ R1 的 influence→0 ≈ 该配比/数据源已耗尽（**含 confound**：也可能是 LR 衰减或模型收敛）
 - 可作为**何时切换 P1→P2 的触发器**或 early-stopping 信号
@@ -314,25 +314,25 @@ R1 的核心可操作发现：**influence 分数分布收敛到零 = 数据被�
 
 R1 LOO 实证：StarCoder 对数学的收益 > OpenWebMath 对代码的收益。
 
-**对用户的启示**：STEM 配比中不应只看数学语料，**代码数据可能是被低估的 STEM 助推剂**。若 STEM 数据量不足（1.26B math 仅参考线 1%），可用代码数据部分替代——R1 的 P2 中训练里 Code 占 38.80%，Math 占 48.50%，Code 几乎与 Math 等量。
+**对本项目的启示**：STEM 配比中不应只看数学语料，**代码数据可能是被低估的 STEM 助推剂**。若 STEM 数据量不足（1.26B math 仅参考线 1%），可用代码数据部分替代——R1 的 P2 中训练里 Code 占 38.80%，Math 占 48.50%，Code 几乎与 Math 等量。
 
 **④ 唯一数据 1.8T → 重采样到 4T（重复 ~2.3×）**
 
 R1 从 1.8T 唯一数据重采样到 4T 训练 tokens，高质量数据被重复约 2.3×。这与 #71 DomainRepetition 的"loss 低的域可多重复"一致。
 
-**对用户的启示**：1.8B tokens 中训练如果 STEM 数据池 < 1.26B，重复是合理的（R1 重复 2.3× 仍有效）。但需监控是否过相变阈值（Phase Transitions #01：r=0.7 ≫ r_thres≈0.06-0.08，在有效区）。
+**对本项目的启示**：1.8B tokens 中训练如果 STEM 数据池 < 1.26B，重复是合理的（R1 重复 2.3× 仍有效）。但需监控是否过相变阈值（Phase Transitions #01：r=0.7 ≫ r_thres≈0.06-0.08，在有效区）。
 
 **⑤ RankMe 作为预训练质量代理**
 
 R1 发现预训练 loss/MMLU 不预测中训练后性能，但 RankMe（表示秩）强相关。
 
-**对用户的启示**：ClimbLab 1.2T 基座的中训练效果好不好，不能只看预训练 loss——可计算基座模型的 embedding 秩（RankMe），作为中训练潜力的低成本诊断。
+**对本项目的启示**：ClimbLab 1.2T 基座的中训练效果好不好，不能只看预训练 loss——可计算基座模型的 embedding 秩（RankMe），作为中训练潜力的低成本诊断。
 
 **⑥ Benchmark train splits 直接加入中训练**
 
 R1 在中训练 P2 直接加入 GSM8K/ARC/BoolQ 等 train splits（占 0.97%），"aligning training with downstream evaluation"。
 
-**对用户的启示**：若 STEM 评测集有 train split，可直接以小比例（~1%）混入中训练——R1 的实证表明这有效且不过拟合。
+**对本项目的启示**：若 STEM 评测集有 train split，可直接以小比例（~1%）混入中训练——R1 的实证表明这有效且不过拟合。
 
 ### 6.3 不可直接迁移的部分
 
@@ -341,16 +341,16 @@ R1 在中训练 P2 直接加入 GSM8K/ARC/BoolQ 等 train splits（占 0.97%）�
 | AutoMixer 在线 influence（预训练） | 需要 10 个 checkpoint + 3 个域专用模型 → ~5,100 GPU hours | 用 LOO 静态配比替代 |
 | 中训练 co-evolution（多轮迭代） | 需要 2+ 轮中训练 → 与 N=1-2 冲突；且 influence→0 受 LR 衰减+loss 收敛 confound | 用 val loss 斜率作为单次退化判据（**含 confound**：停滞也可能是 LR 衰减/模型收敛导致） |
 | Llama-3.1-8B 蒸馏 | 需要 teacher 模型 + KL divergence 计算 | 若有 teacher 可选，否则跳过 |
-| 200B 中训练 | 用户仅 1.8B（差 100×） | R1 的配比比例仍可参考，但收敛行为不同 |
+| 200B 中训练 | 本项目仅 1.8B（差 100×） | R1 的配比比例仍可参考，但收敛行为不同 |
 
 ### 6.4 与已有论文的关联
 
 | 论文 | 关联 |
 |---|---|
 | **MAI-Thinking-1 (#73)** | 同为"influence/utility 驱动配比"路线；MAI 是 35B/1T 规模（尺度外推风险大），R1 是 sub-B（尺度无缝）。MAI 的 rank non-invariance 与 R1 的"checkpoint 加权"（后期更重要）呼应 |
-| **Nemotron-CLIMB (#74)** | 用户的 ClimbLab 1.2T 基座来源；R1 中训练也用 Nemotron-CC-Math/Code，数据生态交叉 |
+| **Nemotron-CLIMB (#74)** | 本项目的 ClimbLab 1.2T 基座来源；R1 中训练也用 Nemotron-CC-Math/Code，数据生态交叉 |
 | **OLMo 2 (#75)** | R1 中训练语料基于 Dolmino（OLMo 2 的中训练语料），直接复用 |
-| **Phase Transitions (#01)** | R1 P1→P2 向目标域倾斜，与相变理论一致（先过阈值再线性增长）；用户 r=0.7 ≫ r_thres |
+| **Phase Transitions (#01)** | R1 P1→P2 向目标域倾斜，与相变理论一致（先过阈值再线性增长）；本项目 r=0.7 ≫ r_thres |
 | **DomainRepetition (#71)** | R1 从 1.8T 重复到 4T（2.3×），loss 低的域多重复——与 #71 的 loss-correlated 规则一致 |
 | **AutoMixer (ACL 2025)** | R1 的核心方法来源（同作者 Ernie Chang） |
 | **Tulu 3 (#81)** | R1 后训练 General SFT 用 Tulu3-SFT |
@@ -359,10 +359,10 @@ R1 在中训练 P2 直接加入 GSM8K/ARC/BoolQ 等 train splits（占 0.97%）�
 
 ## 7. 局限性
 
-1. **尺度差距**：中训练 200B vs 用户 1.8B（差 100×）。R1 的两阶段收敛行为在 1.8B 下是否成立未知——数据量太少可能根本无法收敛到 influence→0
-2. **从零预训练 vs continual pre-train**：R1 是从随机初始化预训练后中训练；用户基座已在 ClimbLab 1.2T 上充分预训练（TPP=800），中训练起点不同
-3. **Influence 计算成本**：~6,200 GPU hours（预训练 5,100 + 中训练 1,100），占训练成本 16%——用户 1-2 runs 预算下不可承受完整流程
-4. **域分类粒度粗**：仅 C/M/K 三域，用户 STEM 场景可能需要更细（STEM 内部 math/physics/bio 交互不同）
+1. **尺度差距**：中训练 200B vs 本项目 1.8B（差 100×）。R1 的两阶段收敛行为在 1.8B 下是否成立未知——数据量太少可能根本无法收敛到 influence→0
+2. **从零预训练 vs continual pre-train**：R1 是从随机初始化预训练后中训练；本项目基座已在 ClimbLab 1.2T 上充分预训练（TPP=800），中训练起点不同
+3. **Influence 计算成本**：~6,200 GPU hours（预训练 5,100 + 中训练 1,100），占训练成本 16%——本项目 1-2 runs 预算下不可承受完整流程
+4. **域分类粒度粗**：仅 C/M/K 三域，本项目 STEM 场景可能需要更细（STEM 内部 math/physics/bio 交互不同）
 5. **蒸馏依赖**：中训练用 Llama-3.1-8B 蒸馏，效果中蒸馏馏贡献占比未消融（无法区分 influence 过滤 vs 蒸馏各自贡献）
 6. **无相变建模**：influence→0 收敛与 Phase Transitions 的关系未分析。influence 高可能因为近相变（数据量不够），也可能因为域本身难——两种情况最优策略不同
 7. **后训练驱动**：最终推理性能大量依赖 SFT 数据（6.2M reasoning samples），预训练+中训练的"推理潜力"只有在高质量 SFT 后才兑现
@@ -377,17 +377,17 @@ R1 在中训练 P2 直接加入 GSM8K/ARC/BoolQ 等 train splits（占 0.97%）�
 | 理论深度 | ★★★★☆ | influence-based 配比有完整数学框架（Eq.2-7），co-evolution 有收敛性分析 |
 | 实验质量 | ★★★★★ | ICLR'26 接收，LOO ablation + influence 收敛实验 + RankMe 诊断，实验设计严谨 |
 | 可信度 | ★★★★★ | Meta AI FAIR 团队，全开源（代码+权重+配比+数据源），ICLR peer-reviewed |
-| 与配比项目相关性 | ★★★★★ | 83 篇中与用户 1.5B/1.8B 中训练场景匹配度最高的报告；尺度无缝、阶段同构 |
+| 与配比项目相关性 | ★★★★★ | 83 篇中与本项目 1.5B/1.8B 中训练场景匹配度最高的报告；尺度无缝、阶段同构 |
 | 可操作性 | ★★★☆☆ | 方法主体不可直接搬（需多轮训练+influence 计算）；但 LOO 发现、配比比例、收敛判据可退化为启发式 |
 | 风险 | 中 | 配比比例和 P1→P2 演变模式可直接参考；influence co-evolution 需降级使用 |
 
-**核心价值**：本报告提供了一套**完整的 influence-driven 数据配比方法论的全流程实现**（预训练 AutoMixer + 中训练 co-evolution + 后训练 staged SFT），且在 sub-billion 尺度上验证——是 83 篇中**唯一与用户场景（1.5B 中训练）尺度匹配且方法论完整的报告**。
+**核心价值**：本报告提供了一套**完整的 influence-driven 数据配比方法论的全流程实现**（预训练 AutoMixer + 中训练 co-evolution + 后训练 staged SFT），且在 sub-billion 尺度上验证——是 83 篇中**唯一与本项目场景（1.5B 中训练）尺度匹配且方法论完整的报告**。
 
-**对用户场景的诚实评估**：R1 的方法主体（在线 influence 迭代）与 N=1-2 黑箱约束冲突，无法直接复刻。但其**退化产物**极具价值：
+**对本项目场景的诚实评估**：R1 的方法主体（在线 influence 迭代）与 N=1-2 黑箱约束冲突，无法直接复刻。但其**退化产物**极具价值：
 1. P1→P2 配比演变模式（广覆盖→目标域倾斜）——**可直接用于 1.8B 的段内配比设计**
 2. StarCoder→数学迁移——**修正 STEM 配比直觉，代码数据可部分替代数学语料**
 3. influence→0 / val loss 斜率停滞作为数据耗尽信号——**1-2 runs 下的单次退化判据**（⚠️ 含 LR 衰减 + 收敛 confound，是必要非充分信号）
 4. 中训练配比表（P2: Math 48.5% + Code 38.8%）——**直接作为 1.8B 配比的参照系**
 5. RankMe 作为基座质量诊断——**预训练 loss 不够，表示秩更准**
 
-**优先级**：深读第一优先。超过 MAI-Thinking-1（35B 尺度外推风险大），是本项目 83 篇中对用户场景**参考价值最高的单篇报告**。
+**优先级**：深读第一优先。超过 MAI-Thinking-1（35B 尺度外推风险大），是本项目 83 篇中对本项目场景**参考价值最高的单篇报告**。

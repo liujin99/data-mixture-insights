@@ -16,7 +16,7 @@
 
 > "Mid-training is a crucial period when the model quickly builds essential skills such as abstract reasoning, math problem solving, coding, and planning. In cases like mid-training, data quality is prioritized over data quantity, as model ability can be easily weakened when mixed with low-quality, high-volume web text."
 
-**与用户场景完全一致**：用户做中训练数据配比，3:7 通用:STEM。
+**与本项目场景完全一致**：本项目做中训练数据配比，3:7 通用:STEM。
 
 ### 1.2 Capacity-Aware Mixture Law (CAMEL)
 
@@ -171,7 +171,7 @@ Acc_b(L) = C_b + A_b / (1 + exp(k_b^T · L + B_b))
 1. **假设 2.1 要求域间指数接近**（α_i ≈ ā + ε_i）：如果 198 域中某些域的 α_i 差异很大，CAMEL 定律可能不适用。
 2. **需要多个验证集**：CAMEL 的 loss-to-benchmark 映射需要 >200 个验证集来拟合。QuaDMix 目前只有 1 个 STEM 验证集。
 3. **5 个域 vs 198 域**：CAMEL 只用 5 个域，QuaDMix 有 198 个。需要先分组。
-4. **MoE 架构**：CAMEL 用 DeepSeek V3 MoE，用户模型架构可能不同。
+4. **MoE 架构**：CAMEL 用 DeepSeek V3 MoE，本项目模型架构可能不同。
 5. **没有开源代码**。
 
 ---
@@ -191,7 +191,7 @@ Acc_b(L) = C_b + A_b / (1 + exp(k_b^T · L + B_b))
 ### 弱信号
 - 假设 2.1 可能不满足（域间指数差异大）
 - 无代码开源
-- 5 个域 vs 用户 198 域
+- 5 个域 vs 本项目 198 域
 - +0.6% 绝对提升（vs SODM）不算大
 - 部分 benchmark CAMEL 不是最优（MMLU: 0.577 vs DML 0.579, MATH: 0.372 vs SODM 0.399）
 
@@ -199,7 +199,7 @@ Acc_b(L) = C_b + A_b / (1 + exp(k_b^T · L + B_b))
 - **理论贡献高**：容量分配视角解释 proxy→target 失效机制
 - **loss-to-benchmark 映射实用**：直接解决 val_loss→benchmark gap
 - **55B 验证可信**：大规模验证非 toy experiment
-- **mid-training 明确**：与用户场景完全匹配
+- **mid-training 明确**：与本项目场景完全匹配
 - **整体可信度：高**
 
 ---

@@ -101,7 +101,7 @@ L_i(p) ≈ L_i(p_new) + Σ_j A_ij(p_j - p_new_j) + Σ_{j,k} B_ijk(p_j - p_new_j)
 | LiveCodeBench v5 | – | 33.2/11.6 | 23.2/8.3 | 27.0/10.5 | +3.8% |
 | BFCL v3 | – | 56.6 | 54.5 | 58.1 | +3.6% |
 
-**注意**：SFT (original) 明显低于 SFT (report)，说明用户的 SFT 复现本身就不如 Qwen 官方。优化后只是缩小了 gap。
+**注意**：SFT (original) 明显低于 SFT (report)，说明本项目的 SFT 复现本身就不如 Qwen 官方。优化后只是缩小了 gap。
 
 ### 2.3 与更强基线比较（Table 4）
 
@@ -152,7 +152,7 @@ L_i(p) ≈ L_i(p_new) + Σ_j A_ij(p_j - p_new_j) + Σ_{j,k} B_ijk(p_j - p_new_j)
 4. **对比 DomainPilot reward score vs LightGBM 回归**：在同一批 proxy 实验上，对比两种信号选出的配比。
 
 **关键限制**：
-- DomainPilot 验证在 SFT（8 域），用户在 mid-training（198 域）→ 需要先分组到 5-10 大类
+- DomainPilot 验证在 SFT（8 域），本项目在 mid-training（198 域）→ 需要先分组到 5-10 大类
 - DomainPilot 的 R² 在某些域很低（chat=0.183, science=0.386）→ scaling law 拟合可能不稳定
 - Stage 2（域间交互）未实现 → 实际收益可能来自简单的"给慢域加数据"启发式
 

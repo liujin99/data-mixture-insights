@@ -275,11 +275,11 @@ BETR 是所有方法中**成本最低**的。
 
 ---
 
-## 7. 与用户场景的适配分析
+## 7. 与本项目场景的适配分析
 
-### 7.1 用户配置
+### 7.1 本项目配置
 
-| 维度 | 用户 | BETR 论文 |
+| 维度 | 本项目 | BETR 论文 |
 |------|------|-----------|
 | 模型 | 1.5B | 7B |
 | 训练量 | 1.8B tokens | 140B-1.4T tokens |
@@ -298,9 +298,9 @@ BETR 是所有方法中**成本最低**的。
 | **小模型友好** | ✅ 过滤率幂律 | 1.5B 属小模型，top 3-5% 最优 |
 | **STEM targeting** | ✅ 可直接 target STEM benchmarks | ARC-C, MMLU-STEM, GPQA, GSM8K |
 | **无 proxy 间隙** | ✅ 不用 proxy 模型 | 避免了 1M→target 或 70M→730M 迁移问题 |
-| **训练阶段** | ⚠️ 论文是预训练 | 用户是 continual pre-training，论文未验证 |
-| **问题层次** | ⚠️ 文档级 ≠ 域级 | 用户需要域级配比权重，BETR 输出是文档排序 |
-| **多目标** | ⚠️ 退化 -0.5% | 用户需 target 6 个 benchmark，可能有冲突 |
+| **训练阶段** | ⚠️ 论文是预训练 | 本项目是 continual pre-training，论文未验证 |
+| **问题层次** | ⚠️ 文档级 ≠ 域级 | 本项目需要域级配比权重，BETR 输出是文档排序 |
+| **多目标** | ⚠️ 退化 -0.5% | 本项目需 target 6 个 benchmark，可能有冲突 |
 | **GPQA 数据量** | ⚠️ 极少 | GPQA Diamond 训练集仅 ~100 样本，embedding 不稳定 |
 | **开源** | ⚠️ 未开源 | 但 FastText + Arctic-Embed 均开源，可复现 |
 
@@ -443,9 +443,9 @@ BETR 在 document-level selection 领域有较强影响力。
 
 | 局限 | 说明 |
 |------|------|
-| **无 continual pre-training 验证** | 用户场景是中训练 annealing，论文未覆盖 |
-| **7B 规模验证** | 用户 1.5B 更小，但幂律外推支持小模型 |
-| **多目标退化** | NAG 论文显示 -0.5%，用户需 target 6 benchmarks |
+| **无 continual pre-training 验证** | 本项目场景是中训练 annealing，论文未覆盖 |
+| **7B 规模验证** | 本项目 1.5B 更小，但幂律外推支持小模型 |
+| **多目标退化** | NAG 论文显示 -0.5%，本项目需 target 6 benchmarks |
 | **GPQA 训练样本极少** | ~100 样本，embedding 不稳定 |
 | **无 code** | FastText + Arctic-Embed 开源，但 pipeline 未开源 |
 | **domain targeting 效果差** | Table 3 显示 targeting "GitHub" 反而 -3.7 分 |
@@ -518,7 +518,7 @@ labels = [f"__label__{'pos' if s > threshold else 'neg'}" for s in scores]
 # 训练 FastText, 然后对全量语料打分
 ```
 
-### 12.3 适配用户场景的修改
+### 12.3 适配本项目场景的修改
 
 1. **Target benchmarks**: 用 ARC-C, MMLU-STEM, GPQA, GSM8K, MATH 的训练集替代 Core benchmarks
 2. **过滤率**: 用 top 5% 而非 10%（1.5B 小模型）
@@ -556,7 +556,7 @@ labels = [f"__label__{'pos' if s > threshold else 'neg'}" for s in scores]
 | **方法创新性** | ★★★☆☆ — 简单有效，"把 implicit 的 benchmark 优化变 explicit" |
 | **实验严谨性** | ★★★★★ — 500+ 模型，scaling law，bootstrap 不确定性量化 |
 | **STEM 适用性** | ★★★☆☆ — MMLU +7.5 有潜力，但未专门针对 STEM 子学科 |
-| **用户场景适配** | ★★★☆☆ — 预训练 vs 中训练，文档级 vs 域级，但成本低值得尝试 |
+| **本项目场景适配** | ★★★☆☆ — 预训练 vs 中训练，文档级 vs 域级，但成本低值得尝试 |
 | **成本** | ★★★★★ — 所有方法中最低（~2-4 GPUh） |
 | **可信度** | ★★★★☆ — Apple 团队，500+ 模型验证，17 引用 |
 

@@ -87,7 +87,7 @@ CE 分解 L=(1−ε)Lclean+εLnoise：交叉熵下模型不能忽略噪声 token
 13. **LB/z-loss 归零于 annealing+MaxVio 7**：路由辅助损失与收尾段的交互首披露——#145 万亿 MoE 路由敏感的收尾段注脚。
 14. **多指数混合公式**：配比×管线质量进 scaling 曲线形状的形式化——库内"配比影响 scaling"线（ADO/Explaining DMSL/QuaDMix scaling-aware）的理论表述新源。
 
-**与用户场景直连（中训练优先）**：Phase3 pre-anneal checkpoint+CPT 配方=域数据 MT 的现成入口（LR 5e-5 起点/64M batch/LB-z 归零/length-aware packing 全套）；浓度效应=域数据投放日程的受控依据（集中投放优于摊薄）；§3.1.1=搜索环验证协议设计警告（候选评估须绑目标检查点与配置）。
+**与本项目场景直连（中训练优先）**：Phase3 pre-anneal checkpoint+CPT 配方=域数据 MT 的现成入口（LR 5e-5 起点/64M batch/LB-z 归零/length-aware packing 全套）；浓度效应=域数据投放日程的受控依据（集中投放优于摊薄）；§3.1.1=搜索环验证协议设计警告（候选评估须绑目标检查点与配置）。
 
 ## 9. 定级与参考地位
 

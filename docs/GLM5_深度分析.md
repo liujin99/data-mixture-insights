@@ -139,7 +139,7 @@
 - **Agentic RL 数据工程**（§4.2）：10K+ SWE 可验证环境（RepoLaunch、F2P/P2P、9 语言）、终端环境合成（Harbor 格式、Docker 构建成功率 90%+、构建 agent 自验证闭环）、搜索任务 WKG 200 万页多跳 QA 三段难度过滤——**环境规模化=数据合成的另一形态**（连 #160 §2.5 agentic 管线；Marin 同期在造同类环境，Snowball）。
 - **推理期上下文管理**（§4.2.4）：keep-recent-k（k=5 折叠旧观察）BrowseComp 55.3→62.0；+discard-all 分层（T=32k）→75.9；自陈"超 100k token 精度显著下降"——200K 训练窗口与推理折叠的配合，训练窗口大≠推理期不用折叠。
 - **staleness/环境失败双过滤**：rollout 版本差>τ 丢弃、环境崩溃样本剔除（GRPO 组内>半数有效则补齐否则弃组）——RL 数据质量纪律（连 Marin #11188 SFT 审查同族）。
-- **中文芯片全栈适配**（§5）：W4A8 量化+七平台（Ascend/Moore Threads/Hygon/Cambricon/Kunlunxin/MetaX/Enflame）、单 Atlas 节点≈双 GPU 集群、长序列部署成本 −50%——部署侧非配比轴（用户 NPU 场景参考）。
+- **中文芯片全栈适配**（§5）：W4A8 量化+七平台（Ascend/Moore Threads/Hygon/Cambricon/Kunlunxin/MetaX/Enflame）、单 Atlas 节点≈双 GPU 集群、长序列部署成本 −50%——部署侧非配比轴（本项目 NPU 场景参考）。
 - **Pony Alpha 彩蛋**（§8）：匿名 OpenRouter 盲测（25% 猜 Claude Sonnet 5/20% DeepSeek/10% Grok）——品牌盲测方法论一例。
 - **自家修订基准并放出**：terminal-bench-2-verified（修歧义指令）+ τ² prompt 调整——与 TB2.0 官方分数并排双报（56.2/60.7†）的透明做法。
 - **DSA RL 稳定性**：非确定性 CUDA top-k 在 RL 中"数步内灾难性退化+熵崩"；换 torch.topk（确定性）+冻结 indexer 解决——离散选择算子的确定性=训练-推演一致性前提（MoE routing replay 同构）。

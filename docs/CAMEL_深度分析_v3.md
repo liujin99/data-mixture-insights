@@ -16,7 +16,7 @@
 
 > "Mid-training is a crucial period when the model quickly builds essential skills such as abstract reasoning, math problem solving, coding, and planning. In cases like mid-training, data quality is prioritized over data quantity, as model ability can be easily weakened when mixed with low-quality, high-volume web text."
 
-**与用户场景完全一致**：用户做中训练数据配比，3:7 通用:STEM。
+**与本项目场景完全一致**：本项目做中训练数据配比，3:7 通用:STEM。
 
 ### 1.2 Capacity-Aware Mixture Law (CAMEL)
 
@@ -130,7 +130,7 @@ Acc_b(L) = C_b + A_b / (1 + exp(k_b^T · L + B_b))
 - Nemotron 3 Ultra：Phase 1 (15T diversity) → Phase 2 (5T quality)
 - Qwen3：S1 (30T) → S2 (5T reasoning) → S3 (long-ctx)
 
-**对用户的价值**：数据配比在 cooldown/annealing 阶段最重要，用户的中训练实验正是这个阶段。
+**对本项目的价值**：数据配比在 cooldown/annealing 阶段最重要，本项目的中训练实验正是这个阶段。
 
 ---
 
@@ -353,7 +353,7 @@ Phase Transitions 作者：
 1. **假设 2.1 要求域间指数接近**（α_i ≈ ā + ε_i）：如果 198 域中某些域的 α_i 差异很大，CAMEL 定律可能不适用
 2. **需要多个验证集**：CAMEL 的 loss-to-benchmark 映射需要 >200 个验证集来拟合。QuaDMix 目前只有 1 个 STEM 验证集
 3. **5 个域 vs 198 域**：CAMEL 只用 5 个域，QuaDMix 有 198 个。需要先分组
-4. **MoE 架构**：CAMEL 用 DeepSeek V3 MoE，用户模型架构可能不同
+4. **MoE 架构**：CAMEL 用 DeepSeek V3 MoE，本项目模型架构可能不同
 5. **无开源代码**：无法直接复现或使用
 
 ---
@@ -378,7 +378,7 @@ Phase Transitions 作者：
 **CAMEL 发现**：R_math ≈ 2.4, R_know ≈ 4.3
 
 **借鉴方式**：
-- 在用户自己的数据上验证：训练 3 个模型规模，测 STEM vs 通用域的 R 值
+- 在本项目自己的数据上验证：训练 3 个模型规模，测 STEM vs 通用域的 R 值
 - 如果 R_STEM ≠ R_general，就证明了小 proxy 不可用
 - STEM 域（特别是数学）在目标规模下可能比小 proxy 显示的更有价值
 
@@ -425,7 +425,7 @@ Phase Transitions 作者：
 **借鉴方式**：
 - 数据配比在 cooldown/annealing 阶段最重要
 - 与 GLM-5、Nemotron、Qwen3 的中训练描述一致
-- 用户的中训练实验就是 cooldown 阶段
+- 本项目的中训练实验就是 cooldown 阶段
 
 **可行性**：直接确认当前实验定位正确。
 
@@ -470,7 +470,7 @@ Phase Transitions 作者：
 
 ### 7.3 综合方案草图
 
-结合两者优势，用户的实施方案可以是：
+结合两者优势，本项目的实施方案可以是：
 
 ```
 步骤 1: 域分组
@@ -539,7 +539,7 @@ CAMEL 是目前索引中**最直接对应本项目场景**的论文：
 - +0.6% over SODM 可能在噪声内
 - 理论可借鉴，实验不可全信
 
-**与 PreSelect 互补**：PreSelect 提供开源信号设计，CAMEL 提供理论框架和规模外推。两者结合是用户中训练数据配比问题的最有前景方案。
+**与 PreSelect 互补**：PreSelect 提供开源信号设计，CAMEL 提供理论框架和规模外推。两者结合是本项目中训练数据配比问题的最有前景方案。
 
 **最高 ROI 行动**：
 1. 在 QuaDMix 现有 336 个 proxy 实验上拟合 CAMEL 定律

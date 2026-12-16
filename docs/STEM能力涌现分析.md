@@ -15,7 +15,7 @@
 ### 1.2 指标假象修正（Schaeffer et al. 2023, Are Emergent Abilities a Mirage?）
 
 - 指出"涌现"部分是 **accuracy 阈值指标造成的假象**：换成 log-likelihood / 连续指标，增益是渐进平滑的。
-- 但 **对下游 accuracy 目标，阶跃在实践中是真的**——用户关心的是 GSM8K accuracy，不是 log-likelihood，所以阶跃效应仍成立。
+- 但 **对下游 accuracy 目标，阶跃在实践中是真的**——本项目关心的是 GSM8K accuracy，不是 log-likelihood，所以阶跃效应仍成立。
 
 ### 1.3 相变理论（Phase Transitions, NeurIPS'25 Spotlight，本项目 #01，理论根基）
 

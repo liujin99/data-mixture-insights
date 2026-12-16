@@ -330,7 +330,7 @@ $$\mathcal{E} = \{\text{GSM8K},\, \text{MATH},\, \text{MMLU},\, \text{ARC},\, \t
 
 | 特征 | 值 | 含义 |
 |------|------|------|
-| $r_{\text{thres}}$(1.5B, GSM8K) | $\sim$0.06-0.08 | 用户 $r=0.7$ 是阈值 $\sim$10 倍 $\to$ 在线性增长区 |
+| $r_{\text{thres}}$(1.5B, GSM8K) | $\sim$0.06-0.08 | 本项目 $r=0.7$ 是阈值 $\sim$10 倍 $\to$ 在线性增长区 |
 | 数学 token | $\sim$1.26B（$r=0.7 \times 1.8\text{B}$） | DeepSeekMath 参考线 150B 的 $\sim$1% $\to$ 数据量生死瓶颈 |
 | $N$ | 1-2 | 不可搜索，必须 one-shot 或 heuristic |
 | STEM 相变状态 | 近临界（1.5B 在涌现边缘） | 景观极度敏感，配比微小变化可能导致大 accuracy 波动 |

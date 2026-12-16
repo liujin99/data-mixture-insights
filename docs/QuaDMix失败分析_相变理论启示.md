@@ -160,7 +160,7 @@ r_thres ∝ S / M^(α+1)     α ≈ 0.283, α+1 = 1.283
 **1.5B 推算**（假设 S 不变）：
 - (410M/1.5B)^1.283 = 0.273^1.283 ≈ 0.19
 - r_thres(1.5B) ≈ 0.19 × r_thres(410M) ≈ **0.06-0.08**
-- 用户 r=0.7 是 r_thres 的 **~10 倍** → 深入阈值以上区间
+- 本项目 r=0.7 是 r_thres 的 **~10 倍** → 深入阈值以上区间
 
 **70M + SynBio-320k 详细数据**（Table 1, 3 seed）：
 
@@ -281,7 +281,7 @@ Phase Transitions 的三个层次：
 - r > 0.4 → 线性增长（每多一倍 token，accuracy 线性提升）
 - r = 0.7 >> 0.4 → 在线性区，每多 1B token 都有收益
 
-**用户的情况**：
+**本项目的情况**：
 - r_math = 0.7 → 在线性区（高效学习）
 - 但 1.26B 数学 token 是 DeepSeekMath 参考（150B）的 ~1%
 - GSM8K ~7-8% = "**刚跨阈值、刚开始学、还没走完**" 的状态
@@ -291,7 +291,7 @@ Phase Transitions 的三个层次：
 - slope calculation 和 Max-over-N 都验证了相同相变模式
 - 数学推理（GSM8K）需要先记住基础算术规则 → memorization → reasoning
 
-### 3.4 用户 1.5B 实验数据印证
+### 3.4 本项目 1.5B 实验数据印证
 
 | Benchmark | QuadMix | Random | Manual | 解读 |
 |---|---|---|---|---|
