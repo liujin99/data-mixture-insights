@@ -29,6 +29,7 @@ ALLOW_USER = (
     "行业用户",          # 讲者口述中的行业语境
     "用户 prompt",       # 产品语境（loss mask 口径）
     "用户反馈",          # 讲者产品语境
+    "用户模拟器",        # RL/agent 领域技术术语（user simulator）
 )
 
 # ① 个人逐字引语
