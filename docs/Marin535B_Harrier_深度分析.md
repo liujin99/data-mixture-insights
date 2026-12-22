@@ -507,6 +507,12 @@ exposure_d = 该域权重×池容量（分相位，γ_sat/γ_pen 折算）
 
 **11-25 附属盯哨**：Marin standup 惯例断更——Week of Nov 16 帖未建（最新停于"Week of Nov 9" #11597，11-17 更新后无新帖），触发器改为"等复更或确认停更"；四厂 TR 例查无变化（GLM-5.3/Kimi-K3.1-Pro/MiniMax-H3/Qwen 模型均在 HF、TR 论文仍未出）。
 
+## 8.12 盯哨更新（2026-12-22：#13705 Mochi vs Belay + #13731 Big Mochi 评测）
+
+- **#13705 “Hero run: Mochi vs Belay at d2048”（12-22 建帖，runs launching）**：4-run 累积对比；shared setup=d2048×32 层/16 heads/512 experts top-8/128k Marin tokenizer/**Mochi（Harrier 2026.08.18）mix + simulated epoching**/4K context/batch 4096×4096/80,680 steps=1.354T tokens/791 tokens per active param/seed 0。Run 1=Mochi hero recipe（bf16），Run 2=MXFP8 port，Run 3=Belay architecture（ungated ReLU² experts、Block AttnRes、KDA、MLA+Inkling relpos），Run 4=Belay optimizer（cosine LR、MuonC+AIR+AdamC）；Run 3/4 每 token 多 6.8% FLOPs，等 token 与等 compute 双报。**与 #110/#206/#124 的关系**：Mochi 臂明确使用 Mochi Harrier mix + simulated epoching——Marin 自身在 d2048 级 hero 实验里实用了该协议；但现为 experiment plan，不能当 #206 第三方采用/复现实锤（Marin 是 MARINER fork 源）。**watch**：runs 启动后取首批结果，重点看 Mochi vs Belay 等 token/等 compute 对比。
+- **#13731 “How Big Mochi performed on 23 benchmarks”（12-22 建帖）**：2026-12-10 eval suite，Mochi SFT→RL 105/150/200 步；All 23 bench 37.37→45.51（+8.14），chat/reasoning 40.27→48.74（+8.48），agents 29.16→36.33（+7.18）；150/200 步整体持平（agent 150 略高、chat/reasoning 200 略高）。**要点**：SFT 倾向 reasoning loops、RL 消除；timeout/reasoning budget 对结果影响大；agent eval 因 session affinity 重跑（chat 聚合变化小，agentic 仍是变异源）。**对库**：后训结果、非 base 交付目标；作为 Marin SFT/RL 线 watch，不混入 base STEM 验收。
+- **watch 配置**：本档新增两项盯哨——#13705 结果帖（等 token/等 compute）；#13731 后续评论/对照。Marin standup 仍断更（最新 Week of Nov 9）。
+
 ## 附录 A 教学讲义：GP & BO 手算级拆解（2026-11-20 专题沉淀；通用教学讲义不入正文，正文只留 §8.7.6 交叉引用）
 
 **问题框架**：39 维配比空间找 BPB 最低点，真查一次贵到肉疼 → BO＝"用最少提问找到最小值"，结构两句：GP（代理模型：记住所有问过的点，画两张图——"哪里大概多低"与"哪里没摸清"）＋采集函数（把两张图合成"下一查哪"的分数）。

@@ -141,3 +141,4 @@
 4. **后续版本**：MARINER 是否扩展到多代理尺度、在线更新、更多目标/后训练后评测；代码/数据仓库更新（v0.1.0 后续）。
 5. **#13/#37/#124/#155 的联动**：MARINER 与 InfoLaw/Sedova/Olmix/CLIMB 的后续比较或合并（若出现统一框架）。
 6. **社区采用**：GitHub star/数据下载/检查点下载变化（当前 0/464/0）。
+7. **2026-12-22 Marin #13705 线索**：hero run 的 Mochi 臂写明“Mochi（Harrier 2026.08.18）mix with simulated epoching”，与本文模拟 epoching 同题；但只是实验计划（runs launching），且 Marin 是本文 fork 源，是否构成独立第三方采用/复现待核，暂不销项。
