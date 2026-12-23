@@ -133,5 +133,20 @@
 - ~90B 轨迹语料扩容的后续论文 → sweep 关键词（Nemotron agentic traces）。
 - "超长 SFT 伤 RL 可训练性"文献线（Liu 2026b/Kang 2025/Zhang 2026）→ 下轮 sweep 候选。
 
+## 10. 外部参照：Web2LongTraj（Tencent Hy，arXiv 2612.29491，2026-12-17）
+
+**定位**：与 #161 同轴的 MT 场景参考，但走 corpus-first 路线——从自然 web records 挖掘多步问题解决记录并编译成 agent 轨迹，而非在可执行环境里合成。Olmo-3-7B/32B，60B token 预算（Stage2 40B + Stage3 20B，Stage3 64K/128K/256K 三段）；评测在 Instruct SFT 与 Think SFT 两种后训口径下进行。
+
+**关键数字**：317M web records → 1.15M audited trajectories → 1.90B SeedTraj tokens；AnchorStretch（依赖距离拉伸）+ ArtifactStitch（共享 artifact 图组合）把 1.90B 池扩到 10.6B long-horizon tokens（>5×）。Stage2 中 SeedTraj 占 1.90B/40B≈4.75%；Stage3 长上下文段用 AnchorStretch 替换官方 long data；full recipe 的 Stage3 不含 Olmo 3 long data。7B 八项平均 +4.7（Instruct SFT）/+9.9（Think SFT），五项通用 +0.4/+3.3；32B 同向。MT vs SFT placement：35.6 vs 35.3（Instruct）、32.8 vs 32.4（Think），MT 在 6/8 项胜。
+
+**可参考点（本项目）**：
+1. **MT 数据构造层**：MT 除域配比外，也可做“轨迹/推理链构造”。若 3B-A1 的 STEM 池要加多步解题/工具使用轨迹，dependency stretching + artifact stitching 比纯合成 QA 更接近真实工作流；但源域是 agentic web，不是 STEM，迁移需单独验证。
+2. **长上下文 packing**：一样本一 block、anchor 与 continuation 不被切分、用 held-out filler 填满、intra-doc mask——可直接用于本项目 LC/长上下文 MT 数据的 packing，避免标准 concatenation 把依赖关系切断；与 #161 的 inter-doc attention mask 同向。
+3. **MT vs SFT placement**：大规模长程轨迹放 MT 略优于放 SFT（+0.3/+0.4 平均）；支持 #161“MT 承担长轨迹、SFT 保持短”的结构判断。注意这是 SFT 后评测，不是 base 交付口径。
+4. **数据形态 vs loss mask 的张力**：Web2LongTraj 用 full-sequence NTP（no loss masking），理由是让模型学习环境反馈/状态转移；#161 §5.2 在 agentic coding 上发现 tool response 不 mask 反而差约 10 分（27.5 vs 37.8）。两者条件不同：前者 observation 经 machine-output audit，后者是长而噪的文件/日志转储；不能直接互否。若本项目加入工具/环境数据，应按数据形态做 mask 消融，不直接套用任一方。
+5. **评测**：两套 SFT（Instruct/Think）+ 8 项 agentic/code + 5 项通用；MT 收益在 SFT 后测。对本项目 base 交付是外部参照；正式验收仍为 MT 后 base STEM，SFT 桥仅可选保险。
+
+**边界**：Tencent Hy；Olmo 3 开源配方；60B token；agentic 域；无 mixture 权重表（只有 token 替换比例）；无 STEM 域。引用时按“MT 数据构造/长上下文 packing/placement 的方法参考”，不要当作 STEM 配比数字。
+
 ---
 *深读底档：/tmp/opencode/singhal.html（2026-11-11 抓取，266KB 全文存档）。*
