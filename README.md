@@ -71,9 +71,9 @@ data-mixture-insights/
 | ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
 | ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
 
-**深读落点**：`头部厂商TechReport_数据配比深度分析.md` §2/§7 · `OpenMidtrainingRecipe_深度分析.md` · `NemotronCLIMB_深度分析.md` · `MAI_Thinking_1_深度分析.md` · `Marin535B_Harrier_深度分析.md` · `Beam_深度分析.md`
+**深读落点**：[头部厂商TechReport_数据配比深度分析.md](docs/头部厂商TechReport_数据配比深度分析.md) §2/§7
 
-**专题综述**：[工业界中训练数据配方：头部厂商公开做法与证据边界](docs/工业实战_中训练配方综述.md)（证据综合，不属于 8 席，不改变论文计数）
+**专题综述**：[工业界中训练数据配方：头部厂商公开做法与证据边界](docs/工业实战_中训练配方综述.md)
 
 ### T1 高可信度 + 高价值（可信度按准则 1–4 **综合裁定**——定理级 / 工业规模 / 强机构+强 venue / 完全开源+社区采用诸因素**同时权衡**、通常需多项强支撑；**且**直接命中场景）
 
@@ -362,8 +362,6 @@ data-mixture-insights/
 - **~27B 高质量 token 跨家族稳定起效**——+15-40 数学/+5-12 代码/+6-13 科学且通用不掉（16K 上下文对应 15-27B tokens）[#195]
 
 ## 场景专项
-
-> 具体场景的决策记录；不是通用 takeaway，不改变论文计数。
 
 - [场景：3B/15B STEM 中训练（32K-first）——目标、配方与验收](docs/场景_3B15B_STEM_32K.md)
 
