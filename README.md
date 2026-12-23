@@ -2,7 +2,7 @@
 
 LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 204 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 204 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial practice" module**: a general data-mixing summary and a mid-training special report, built on eight production-model reference practices and evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence). Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -11,7 +11,7 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 追踪、评估与归档 LLM 数据配比（data mixture）领域的研究进展与工业实践，为配比方法的研究与工程实现提供参考。三条主线：
 
 - **论文索引**：全部收录论文按可信度准则分 T1–T4 四档，每篇一句话核心结论；
-- **工业实战精选**：生产级模型真实在用的配比方法参考集（席位+证据分档）；
+- **工业实战精选**：生产级模型真实在用的配比方法参考集（模块报告+证据分档）；
 - **Takeaway**：本项目研究发现的一句话提炼，面向非本领域读者（开放问题另档）。
 
 **范围**：本库为文献洞察库——只做追踪/分析/记录，不做训练实验、不产出配比方案或训练交付物。
@@ -32,7 +32,8 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 77 个：论文总表.md（全 204 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 公开表述规范.md + 更新日志.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 78 个（含 archive/ 2）：论文总表.md（全 204 条主表）+ 可信度评估准则.md + 公开表述规范.md + 更新日志.md + 工业实战精选报告 / 模型深度分析 / 专题分析 / 口述源档案
+│   └── archive/     # 历史归档（不再维护）
 └── README.md
 ```
 
@@ -54,26 +55,14 @@ data-mixture-insights/
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
-> **标记说明**：`[高价值/重要]` = 项目理论根基；`[高价值]` = 直接可用方法/数据；`[新发现]` = 新视角启发；`[有意思]` = 有价值但需批判看待；`[独立再发现]` = 不同搜索角度独立验证高相关；`[高价值/轴外]` = 高可信+理论新颖但 T4 场景外——价值认可保留、不作直接实验参考（/轴外 可与其他标记组合，如 #114 [高价值/新发现/轴外]）；`[工业实战/…]` = 工业实战精选成员（判断准则见论文索引「工业实战精选」表、操作手册见 docs/工业实战操作手册.md；与 T1-T4 不同维度，分级不受影响）。约束：无后缀 `[高价值]` 仅限 T1/T2。
+> **标记说明**：`[高价值/重要]` = 项目理论根基；`[高价值]` = 直接可用方法/数据；`[新发现]` = 新视角启发；`[有意思]` = 有价值但需批判看待；`[独立再发现]` = 不同搜索角度独立验证高相关；`[高价值/轴外]` = 高可信+理论新颖但 T4 场景外——价值认可保留、不作直接实验参考（/轴外 可与其他标记组合，如 #114 [高价值/新发现/轴外]）；`[工业实战/…]` = 工业实战精选成员（判断准则与证据分档见 [工业实战精选：数据配比总结](docs/工业实战精选_数据配比总结.md)；与 T1-T4 不同维度，分级不受影响）。约束：无后缀 `[高价值]` 仅限 T1/T2。
 
 ### 工业实战精选
 
-> **判断准则：工业级模型真正在使用的配比方法**——先不管创新性，主打生产采用证据；方法优先于数字（数字不跨厂迁移、方法才迁移，有无数字不影响入选），且须出自能力可信的模型。参照它们可能不是最优，但不会差到哪里去，远比"为发 paper 而做的研究"可靠（后者存在美化可能）。
+> 工业级模型真实在用的数据配比方法参考集。口径：生产采用证据优先、方法优先于数字、证据分档；完整判断标准、案例和证据边界见模块报告。
 
-| 席 | # | 来源 | 机构 | Venue | 一句话核心 |
-|---|---|------|------|-------|-----------|
-| ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产，披露密度天花板 |
-| ② | 160+161 | **Nemotron 3.5 Super/Lightning + Singhal Recipe** | NVIDIA | Tech Report (2026.10, 2610.38095) + arXiv 2610.22019 | 首个量化配方全公开的工业级 agentic 中训练：域数据 ~75%+**PT 回放 20%**（40% 无增益消融）+轨迹封顶 10-15%+SFT 桥评测 |
-| ③ | 74 | **Nemotron-CLIMB** | NVIDIA | NeurIPS 2025 | 唯一开源可复现的配比搜索参考：ClimbMix 400B 策展资产直接消费；Karpathy nanochat 采用，实测明确优于 FineWeb-Edu；**注记**：搜索未进自家生产线（生产配比=手调+消融） |
-| ④ | 73 | **MAI-Thinking-1** | Microsoft AI | Tech Report (2026.08) | 千 proxy 实证 rank non-invariance（"proxy 排名不可信"最强工业证据）+memorization-aware 重复上限+完整配比表 |
-| ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
-| ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源 |
-| ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
-| ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
-
-**深读落点**：[头部厂商TechReport_数据配比深度分析.md](docs/头部厂商TechReport_数据配比深度分析.md) §2/§7
-
-**专题综述**：[工业界中训练数据配方：头部厂商公开做法与证据边界](docs/工业实战_中训练配方综述.md)
+- **模块报告**：[工业实战精选：数据配比总结](docs/工业实战精选_数据配比总结.md)
+- **中训练专项**：[工业实战_中训练配方综述](docs/工业实战_中训练配方综述.md)
 
 ### T1 高可信度 + 高价值（可信度按准则 1–4 **综合裁定**——定理级 / 工业规模 / 强机构+强 venue / 完全开源+社区采用诸因素**同时权衡**、通常需多项强支撑；**且**直接命中场景）
 
@@ -156,7 +145,7 @@ data-mixture-insights/
 | 171 | **DeepSeek-V4.1-Flash TR** | DeepSeek-AI | Tech Report（PDF-only，2026.9-10，HF） | 45T 多模态语料 TR：文本:多模态 7:1+隐式重复过滤+scaling ladder 驱动配比设计+后训练数据管线最完整段（RL per-dataset 并发上限=配比执行机制、OPD 终段 40+ 异构教师按域选优）——"数据与环境管线边际回报≫后训练算法创新"工业证词；无 MT 章节（活分歧如实记） |
 | 174 | **WeMM-Ecom：微信电商多模态家族** | 腾讯（微信） | arXiv (2026.11, 2611.30662) | 两阶段域递进 CPT 工业披露实例：370.3B tokens（电商 45.8%）→ 76.7B（61.1%）、Qwen3.5 基座，0.8B-35B-A3B 全开源+微信生产部署；全量 TR 披露详见 [论文总表](docs/论文总表.md) |
 | 175 | **GB-SFT** | Mark Heimann/Bruno Jacob（Ivo AI） | arXiv (2026.11, 2611.29127) | SFT token 级 loss 预算再配比：法域引用串吃 81% 监督预算 vs 答案 5%——语义角色分组均衡超四对照（含 matched-budget data mixing）；Marin loss mask 分歧点同题 |
-| 180 | **TeleChat to Xing4（Xing4.1-Preview TR）** | 中国电信 Xingchen AGI Lab | arXiv 2611.22115（v3；模型 2026-11-23 开源） | **[有意思]** 国产芯片全栈工业级 TR（285B/17B 激活、8,192×昇腾 910C）但**零配比披露**——无 token 总量/语料/课程章节，数据侧仅后训练任务合成三元组："披露密度最薄档"负样本，价值=工业规模+国产全栈唯一代表+直播口述一手配套（详 `头部厂商TechReport_数据配比深度分析.md` §9） |
+| 180 | **TeleChat to Xing4（Xing4.1-Preview TR）** | 中国电信 Xingchen AGI Lab | arXiv 2611.22115（v3；模型 2026-11-23 开源） | **[有意思]** 国产芯片全栈工业级 TR（285B/17B 激活、8,192×昇腾 910C）但**零配比披露**——无 token 总量/语料/课程章节，数据侧仅后训练任务合成三元组："披露密度最薄档"负样本，价值=工业规模+国产全栈唯一代表+直播口述一手配套（详 `archive/头部厂商TechReport_数据配比深度分析.md` §9） |
 | 181 | **星辰直播·数据配比口述报告（两场）** | 中国电信星辰实验室（讲者实名） | 直播口述（2026-11-27/28；ASR 转写已校正） | **[有意思]** 工业级口述报告源：TR 绝不写的配比实操口径——配比权=语料池所有权（降智根因+500B 实案）、万亿 MoE 对微脏敏感（清洗门槛随规模上升）、中训练中后期合成 ≥30%、配比三纪律+翻车两案例（理工科↑→文风机械化）、RL 数据难度 sample 判定法、terminal reward hacking（合成残留线索）；与库内 12 处交叉验证+Takeaway ①-⑧；⚠️ 口述纪律：机理可引、自报数字不独立引，T1 升格须书面/开源佐证（详 `星辰直播_数据配比深度分析.md`） |
 | 185 | **Piccolo: Co-Evolving Decision Models and Data through RSI** | 阿里巴巴（周靖人/Yaliang Li/Bolin Ding——DataMan 同班底） | arXiv 2611.24651（2026.11.18）+ agentscope-ai/Piccolo 实质开源 | **[高价值/新发现]** 0.8B-27B 决策模型家族 RSI 实验闭环（~600 实验/66 万样本）：**同配方换基座方向翻转**（Qwen3.5→3.8 视觉 79.97→77.86 递减、Harness 80.85→85.93 递增——配方对基座代际敏感，#162 OPMD 第二处证据）+**连续 loss 下降可与离散决策精度解耦**（#113/#122/#161 工业证词）；决策模型 SFT 层场景错位压 T2、按纪律不深读（详 [论文总表](docs/论文总表.md)） |
 | 186 | **Nex N3-266B-Base TR（Scaling Human Supervision）** | 上海创智学院（学生主力，DeepSeek-V4 设计基础） | TR arXiv 2612.19608+开源包（双 ckpt/514B 数据/Tiny-SFT 套件，HF nex-agi 12.08 官宣） | **[高价值]** 学生团队两月从零 266B-A13B/15.8T——**管线级监督全量语料化**（agent 按显式标准逐管线测试重建、264 实验覆盖 4000+ 数据集）；配比域三组受控：同改写三起点 -6.63/+0.72/+6.55（proxy 裂缝第五处）、**同曝光不同浓度**（0.8%×20B 集中>摊薄）、优化器排名迁移而数据代价不迁移（40B 10%→266B 30%+）；**阶段 mixture 全披露（annealing agentic 35% 成第一大类）**+CE 噪声分解（后期清洗边际收益升）；Nemotron-CC 改写 +2.3~3.1="改>筛"实证、SimpleQA 六版超生成器 48.4pp、L7 仓库重建=1M 数据主源；**Phase3 pre-anneal checkpoint+CPT 配方**=域数据 MT 入口产品化；Tiny-SFT=工业版评测 SFT 桥+recitation 审计（MiMo-V2.5 HumanEval+ 11.6%）；素材级不进分栏（模型等级=非头部厂商辩证参考档；AA 已收录 chat 版 30.32〔第三方验证轴部分点亮〕）（详 `docs/Nex_N3_266B_深度分析.md`） |
@@ -364,6 +353,10 @@ data-mixture-insights/
 ## 场景专项
 
 - [场景：3B/15B STEM 中训练（32K-first）——目标、配方与验收](docs/场景_3B15B_STEM_32K.md)
+
+## 归档
+
+- [归档索引](docs/archive/README.md)
 
 ## License
 

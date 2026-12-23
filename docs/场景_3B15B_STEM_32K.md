@@ -37,7 +37,7 @@
 
 | 来源 | 它称为 MT 的内容 | 关键公开数据 | 证据 |
 |---|---|---|---|
-| **Nemotron 3.5 Super**（NVIDIA） | 长上下文 + 自然 SWE + 少量 agent 轨迹，为 agentic 后训练备料 | 65.4B@256K；Issue-PR 41%、repo 20%、轨迹 10%、diff 3%、CI 1%、PT 回放 20%、LC 5%；LR 重置后恒定；约 9B LC 恢复；固定 SFT 桥 | [OpenMidtrainingRecipe_深度分析.md](OpenMidtrainingRecipe_深度分析.md)；[头部厂商TechReport_数据配比深度分析.md](头部厂商TechReport_数据配比深度分析.md) §7 |
+| **Nemotron 3.5 Super**（NVIDIA） | 长上下文 + 自然 SWE + 少量 agent 轨迹，为 agentic 后训练备料 | 65.4B@256K；Issue-PR 41%、repo 20%、轨迹 10%、diff 3%、CI 1%、PT 回放 20%、LC 5%；LR 重置后恒定；约 9B LC 恢复；固定 SFT 桥 | [OpenMidtrainingRecipe_深度分析.md](OpenMidtrainingRecipe_深度分析.md)；[头部厂商TechReport_数据配比深度分析.md](archive/头部厂商TechReport_数据配比深度分析.md) §7（历史档案） |
 | **MAI-Thinking-1**（微软） | PT 后的 STEM/code 大预算强化 | 3.4T@64K；STEM:Code:Other = 35:55:10；只用 PT 池、不引入新源/合成；memorization-aware epoch cap；183 个 proxy 模型 + scaling ladder；150B LC@256K | [MAI_Thinking_1_深度分析.md](MAI_Thinking_1_深度分析.md) |
 | **Bienenelfe**（Aleph Alpha） | 九域生产分布重塑 | 3.44T@64K；指令+STEM+代码 73%、web 3.4%；4-epoch cap + waterfill；Olmix/MergeMix；前 100B 线性插值；MT≈23% PT 算力；LC 200B@256K；代理 84B/400B | [Bienenelfe_深度分析.md](Bienenelfe_深度分析.md) §4 |
 | **MiniMax-M4** | PT→后训练的分布桥 | MT=PT 算力 20%；192K→1M；回放压 loss；不披露比例表 | [MiniMaxM4_深度分析.md](MiniMaxM4_深度分析.md) §4 |
@@ -164,7 +164,7 @@
 ## 7. 参考
 
 - [工业界中训练数据配方：头部厂商公开做法与证据边界](工业实战_中训练配方综述.md)
-- [工业实战操作手册.md](工业实战操作手册.md)
+- [工业实战精选：数据配比总结](工业实战精选_数据配比总结.md)
 - [OpenMidtrainingRecipe_深度分析.md](OpenMidtrainingRecipe_深度分析.md)
 - [MAI_Thinking_1_深度分析.md](MAI_Thinking_1_深度分析.md)
 - [Bienenelfe_深度分析.md](Bienenelfe_深度分析.md)

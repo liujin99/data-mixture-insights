@@ -1,5 +1,7 @@
 # 头部厂商 Tech Report 数据配比深度分析
 
+> **已归档（2026-12-23）**。本文是历史 TR 数据配比档案，不再维护。当前模块入口见 [工业实战精选：数据配比总结](../工业实战精选_数据配比总结.md)；中训练专项见 [工业实战_中训练配方综述](../工业实战_中训练配方综述.md)。单模型证据以各自深度分析为准。
+
 > 聚焦 DeepSeek-V4/V4.1 / GLM-5 / Qwen3 / Nemotron 3 Ultra 头部厂商 frontier 规模技术报告，提取中训练数据配比的可操作洞察。
 
 ---
@@ -11,13 +13,15 @@
 | **DeepSeek-AI** | DeepSeek-V4 | 1.6T/49B + 284B/13B MoE | 32T + 33T | 2026.4 | 2606.19348 |
 | **DeepSeek-AI** | DeepSeek-V4.1-Flash（补录 §4.6） | 552B/8-16B 多模态 MoE | 45T | 2026.9-10 | 无 arXiv（HF PDF） |
 | **智谱 AI + 清华** | GLM-5 | 744B/40B MoE | 28.5T | 2026.2 | 2602.15763 |
-| **Alibaba Qwen** | Qwen3 | 235B/22B MoE (最大) | 36T | 2025.5 | 2505.09388 |
 | **NVIDIA** | Nemotron 3 Ultra | 550B/55B MoE | 20T | 2026.6 | 2606.15007 |
 | **OpenAI** | Perplexity and Intelligence（测量口径披露 §8，非 TR） | — | 未披露 | 2026.11 | openai.com 博文 |
 | **中国电信 Xingchen AGI** | Xing4.1-Preview（§9，零配比披露档） | 285B/17B MoE（宽浅） | 未披露（直播口述源口径 30T，TR 无） | 2026.11 | 2611.22115 |
 | **MiniMax** | MiniMax-M4（§10，当前国模 SOTA） | 2.74T/66B MoE | 未披露（PT 章节定性） | 2026.12 | 无 arXiv（GitHub TR PDF） |
+| **Alibaba Qwen** | Qwen3（历史对照，见附录 A） | 235B/22B MoE (最大) | 36T | 2025.5 | 2505.09388 |
 
 **筛选标准**：业界公认 AI 头部厂商 + frontier 规模 + 2025-2026 新发布。§9 为特殊收录（非典型头部 AI 厂商：工业级规模+国产芯片全栈线唯一代表+库内口述源档案的一手配套，详见该节）。
+
+> Qwen3（2025.5）原 §3 已移至附录 A 作历史对照；正文其他节号保留，以免破坏既有交叉引用。
 
 ---
 
@@ -212,63 +216,6 @@
 - **mopd.md 操作细节（RL/MOPD 环节二档升级）**：**general teacher=Student RLVR 自身**、其余教师槽缺省回退 general（"无教师覆盖域学生自教"的操作化）；**agent→teacher 路由表**（math judge/equivalence/mcqa/ns_tools/code_gen→reasoning；swe_pivot/terminal harnesses/droid/structured outputs/freeform/citation→SWE；GenRM→RLHF；IF/abstention/multichallenge→IFBench）；**blend 第三方数学行为占位符+`fill_placeholders.py` 从原始 HF 数据集恢复**（合规重分发模式）；**验证集协议=每 blend 末 100 行**；Stage 1 RLVR 两阶段（49k/128 步→65k/~50 步，rlvr1→rlvr2 换 blend，长度惩罚 0.15→0.08，GBS 8192=512×16，advantage clip ±20）；**NL2BASH 裁判=Qwen3-235B-A22B-FP8**（"别家模型当裁判/数据引擎"再+1）；SWE 环境构建带 verify gate（gold patch 应用+FAIL_TO_PASS/PASS_TO_PASS 过滤才发布镜像）；默认 224 节点拓扑（64 训练+128 vLLM+12 Gym+20 教师）。
 - **Singhal（#161）脚本触发器未兑现维持**：repo 无 MT 阶段文档（各产品线只有 pretrain/sft/rl/quantize；data/ 下仅通用 curation/sdg）、arXiv 2610.22019 仍 v1（10-15）——"未来版本放出脚本+元数据"未兑现，触发器=arXiv v2 / repo 新增 MT 文档 / Megatron-Bridge 新资产。
 
-
-## 3. Qwen3（Alibaba, 235B/22B, 36T tokens）
-
-> arXiv: 2505.09388v1 | 2025.5 | Qwen Team
-
-### 3.1 架构
-
-- 235B total / 22B active MoE (flagship)
-- 94 层, 128 experts, top-8, 无 shared expert
-- GQA + SwiGLU + RoPE + RMSNorm + QK-Norm
-- 移除 QKV-bias（区别于 Qwen2）
-- Global-batch load balancing loss
-
-### 3.2 三阶段预训练
-
-| 阶段 | tokens | 序列长度 | 重点 |
-|------|--------|---------|------|
-| S1 (General) | ~30T | 4K | 通用知识 + 119 语言 |
-| **S2 (Reasoning)** | **~5T** | 4K | **增加 STEM/代码/推理/合成数据比例** |
-| S3 (Long Context) | 数百B | 32K | 75% 文本 16K-32K + 25% 文本 4K-16K |
-
-> S2 "increasing the proportion of STEM, coding, reasoning, and synthetic data" + "accelerate the learning rate decay during this stage"
-
-S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR decay 加速暗示 S2 末尾接近 annealing。
-
-### 3.3 预训练数据（36T, Section 3.1）
-
-- 总量 36T tokens，是 Qwen2.5 的 2 倍
-- 119 语言和方言（Qwen2.5 仅 29 种）
-- 领域：coding, STEM, reasoning, books, multilingual, synthetic
-
-**数据扩展方法：**
-1. **PDF 文本提取**：Qwen2.5-VL 识别 → Qwen2.5 精炼 → 数万亿高质量 tokens
-2. **合成数据**：Qwen2.5-Math + Qwen2.5-Coder 生成数万亿 tokens
-   - 格式：textbooks, QA, instructions, code snippets
-   - 覆盖数十个领域
-3. **多语言扩展**：29 → 119 语言
-
-### 3.4 关键创新——实例级配比优化
-
-> "Unlike previous studies (DoReMi, DoGE, RegMix) that optimize the data mixture at the data source or domain level, our method optimizes the data mixture at the **instance-level** through extensive ablation experiments on small proxy models with the fine-grained data labels."
-
-- 多语言数据标注系统：30T+ tokens 标注
-- 标注维度：educational value, fields, domains, safety
-- 用小 proxy 模型做大量消融实验确定实例级最优混合
-- **超越域级配比方法**（DoReMi/DoGE/RegMix）
-
-### 3.5 评级
-
-| 维度 | 评分 | 说明 |
-|------|------|------|
-| 规模 | ★★★★☆ | 235B/22B，MoE 但小于 GLM-5/Nemotron |
-| 中训练相关性 | ★★★★☆ | S2 推理阶段本质是中训练 |
-| 数据配比透明度 | ★★★☆☆ | 描述方法但未公开 S2 具体比例 |
-| 可操作性 | ★★★★☆ | 实例级配比优化思路 + 三阶段课程 |
-
----
 
 ## 4. DeepSeek-V4（DeepSeek-AI, 1.6T/49B, 32T+33T tokens）
 
@@ -580,7 +527,7 @@ S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR
 
 ## 10. MiniMax-M4（MiniMax, 2.74T/66B, 2026.12——当前国模 SOTA，PT 薄档/MT-RL 机制厚档）
 
-**收录说明**：业界头部厂商（五厂 TR 盯哨名单成员）+ frontier 规模（2.74T/A66B/1M/原生多模态）+ **重点关注**（当前国模 SOTA）。TR 2026-12-03 随 GitHub repo 发布（**首期快报 12-04 漏检**——权重未上 HF org + GitHub org 未在盯哨名单，复盘记更新日志 12-07；collect.sh 已补 orgs/MiniMax-AI）。**总表 #190（T2 [高价值]）+ 深读成档 [`MiniMaxM4_深度分析.md`](MiniMaxM4_深度分析.md)；先挂 T2；**升级组合触发器（12-07 补设）=权重落地+任一第三方信号→一次升 T1+入席工业实战精选**。**
+**收录说明**：业界头部厂商（五厂 TR 盯哨名单成员）+ frontier 规模（2.74T/A66B/1M/原生多模态）+ **重点关注**（当前国模 SOTA）。TR 2026-12-03 随 GitHub repo 发布（**首期快报 12-04 漏检**——权重未上 HF org + GitHub org 未在盯哨名单，复盘记更新日志 12-07；collect.sh 已补 orgs/MiniMax-AI）。**总表 #190（T2 [高价值]）+ 深读成档 [`MiniMaxM4_深度分析.md`](../MiniMaxM4_深度分析.md)；先挂 T2；**升级组合触发器（12-07 补设）=权重落地+任一第三方信号→一次升 T1+入席工业实战精选**。**
 
 **数据侧速记**（详深读档）：
 - **PT：薄档**——定性分类（web/书籍/学术/领域专属+视觉）、无 token 总数、无配比表（Xing4 级，"1/40"又一注脚）
@@ -589,7 +536,64 @@ S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR
 - **MOPD：第五家工业佐证、机制最细**——GRPO 目标 advantage 换成裁剪后专家-学生 log-prob gap（sampled-token 免全词表）；28 专家路由+**四信号域权重**；能力缺口三信号**在线刷新数据 mixture/专家热换不停训**（动态配比工业最细版）；Muon μ 0.95→0.80 动量分析（理论 0.466 vs 实测 0.464）；分阶段视界扩展防专家 OOD 漂移
 - watch：权重落地（HF MiniMaxAI org/ModelScope，落地即核架构数字）+第三方评测/AA=升级评估输入；MSA2 伴生论文 arXiv 2612.07395（架构轴外）
 
-## 附录：论文 URL
+## 附录 A：Qwen3（Alibaba，235B/22B，36T tokens，2025.5，历史对照）
+
+> arXiv: 2505.09388v1 | 2025.5 | Qwen Team
+
+### 3.1 架构
+
+- 235B total / 22B active MoE (flagship)
+- 94 层, 128 experts, top-8, 无 shared expert
+- GQA + SwiGLU + RoPE + RMSNorm + QK-Norm
+- 移除 QKV-bias（区别于 Qwen2）
+- Global-batch load balancing loss
+
+### 3.2 三阶段预训练
+
+| 阶段 | tokens | 序列长度 | 重点 |
+|------|--------|---------|------|
+| S1 (General) | ~30T | 4K | 通用知识 + 119 语言 |
+| **S2 (Reasoning)** | **~5T** | 4K | **增加 STEM/代码/推理/合成数据比例** |
+| S3 (Long Context) | 数百B | 32K | 75% 文本 16K-32K + 25% 文本 4K-16K |
+
+> S2 "increasing the proportion of STEM, coding, reasoning, and synthetic data" + "accelerate the learning rate decay during this stage"
+
+S2 本质上是中训练——在通用预训练后聚焦推理能力增强。LR decay 加速暗示 S2 末尾接近 annealing。
+
+### 3.3 预训练数据（36T, Section 3.1）
+
+- 总量 36T tokens，是 Qwen2.5 的 2 倍
+- 119 语言和方言（Qwen2.5 仅 29 种）
+- 领域：coding, STEM, reasoning, books, multilingual, synthetic
+
+**数据扩展方法：**
+1. **PDF 文本提取**：Qwen2.5-VL 识别 → Qwen2.5 精炼 → 数万亿高质量 tokens
+2. **合成数据**：Qwen2.5-Math + Qwen2.5-Coder 生成数万亿 tokens
+   - 格式：textbooks, QA, instructions, code snippets
+   - 覆盖数十个领域
+3. **多语言扩展**：29 → 119 语言
+
+### 3.4 关键创新——实例级配比优化
+
+> "Unlike previous studies (DoReMi, DoGE, RegMix) that optimize the data mixture at the data source or domain level, our method optimizes the data mixture at the **instance-level** through extensive ablation experiments on small proxy models with the fine-grained data labels."
+
+- 多语言数据标注系统：30T+ tokens 标注
+- 标注维度：educational value, fields, domains, safety
+- 用小 proxy 模型做大量消融实验确定实例级最优混合
+- **超越域级配比方法**（DoReMi/DoGE/RegMix）
+
+### 3.5 评级
+
+| 维度 | 评分 | 说明 |
+|------|------|------|
+| 规模 | ★★★★☆ | 235B/22B，MoE 但小于 GLM-5/Nemotron |
+| 中训练相关性 | ★★★★☆ | S2 推理阶段本质是中训练 |
+| 数据配比透明度 | ★★★☆☆ | 描述方法但未公开 S2 具体比例 |
+| 可操作性 | ★★★★☆ | 实例级配比优化思路 + 三阶段课程 |
+
+---
+
+## 附录 B：论文 URL
 
 - DeepSeek-V4: https://arxiv.org/abs/2606.19348
 - GLM-5: https://arxiv.org/abs/2602.15763
