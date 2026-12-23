@@ -133,7 +133,7 @@
 - ~90B 轨迹语料扩容的后续论文 → sweep 关键词（Nemotron agentic traces）。
 - "超长 SFT 伤 RL 可训练性"文献线（Liu 2026b/Kang 2025/Zhang 2026）→ 下轮 sweep 候选。
 
-## 10. 外部参照：Web2LongTraj（Tencent Hy，arXiv 2612.29491，2026-12-17）
+## 10. 外部参照：#207 Web2LongTraj（Tencent Hy，arXiv 2612.29491，2026-12-17；T2 [高价值]）
 
 **定位**：与 #161 同轴的 MT 场景参考，但走 corpus-first 路线——从自然 web records 挖掘多步问题解决记录并编译成 agent 轨迹，而非在可执行环境里合成。Olmo-3-7B/32B，60B token 预算（Stage2 40B + Stage3 20B，Stage3 64K/128K/256K 三段）；评测在 Instruct SFT 与 Think SFT 两种后训口径下进行。
 

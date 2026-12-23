@@ -2,7 +2,7 @@
 
 LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 
-> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 203 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
+> **English**: A tier-graded industry & research insight library on LLM **data mixture** — 204 sources tracked and adjudicated (T1–T4; papers, TRs, engineering projects, and one oral-report entry) under a published credibility rubric (experiment scale / institution / community traction / open-source auditability + adoption / recency ≤2y), plus an **"industrial playbook" core reference set**: mixture methods actually used by industrial-scale models, evidence-graded across three tiers (TR disclosure / open-asset auditability / multi-vendor convergence) — Nemotron 3 Ultra, Nemotron 3.5+Singhal, Nemotron-CLIMB, MAI-Thinking-1, Marin 535B, Beam. Tiering is anchored to a 50B MoE use case — large-scale models with a cross-scale validation ladder; pretraining and mid-training data mixture are the project's primary focus. Headline T1 findings: scale-induced rank non-invariance (MAI-Thinking-1), capability-aligned OOD validation (SuperValid), open-auditable mixture engineering (Marin / Nemotron-CLIMB), phase transitions in data mixing. Notes are in Chinese; the tier tables are language-light.
 
 > **免责声明**：本库所有分析、评估和结论均为个人主观研究判断，针对特定场景（50B MoE——大规模模型、跨尺度验证梯子；**重点关注预训练与中训练的数据配比**）——不代表任何官方立场，也不构成对任何论文或方法的权威评价。梯队划分与价值标记仅作研究参考。
 
@@ -32,7 +32,7 @@ LLM 数据配比（data mixture）领域的研究与工业实践洞察库。
 ```
 data-mixture-insights/
 ├── papers/          # 论文 PDF (35 篇, 本地存储不入库)
-├── docs/            # 分析文档 75 个：论文总表.md（全 203 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 公开表述规范.md + 更新日志.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
+├── docs/            # 分析文档 75 个：论文总表.md（全 204 条主表，含口述报告源）+ 可信度评估准则.md + 工业实战操作手册.md + 公开表述规范.md + 更新日志.md + 深度分析/专题分析文档 + 工业口述源档案（直播实录归档）
 └── README.md
 ```
 
@@ -50,7 +50,7 @@ data-mixture-insights/
 
 ## 论文索引
 
-> T1–T4 共 203 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
+> T1–T4 共 204 条（论文/TR/工程/口述报告源），每行**一句话核心**：讲清这个工作最核心的结论/指导，或为什么对本项目（50B MoE；重点关注预训练与中训练数据配比）有高参考价值。详细内容、⚠️ 边界与梯队注记以 [`docs/论文总表.md`](docs/论文总表.md) 为准（完整主表：梯队+标记+机构+Venue+文档路径+关键贡献）。
 >
 > **梯队划分依据**《可信度评估准则》（实验规模 / 作者机构 / 业界关注度 / 开源可审计+社区采用 / 时效）；个别行的升降档及原因见 [`docs/更新日志.md`](docs/更新日志.md)。
 >
@@ -165,6 +165,7 @@ data-mixture-insights/
 | 193 | **Where Training Data Comes From / How Frontier Labs Train LLMs（Jiaxin Zhang 博客）** | Salesforce AI Research（Research Lead） | 博客两篇长文（2026.07/06；190+ 引文） | **[高价值]** **迄今最好的中训练文献地图**：CPT 旋钮卡（replay 按分布偏移定 1-25%、LR 调和量=CPT 预算/等效算力比）+回放三层机制（数据/优化器/容量——M4"回放压 loss"独家主张的机制补全）+MT↔RL 权重证据（RL 加不进新领域，配比大调只能发生在 MT）+LC 数据制造纪律+配比三重失败；Grok 4.5 真实 Cursor 轨迹进 MT、MiniMax=PT 回避合成派（M4 注脚）——"MT 是唯一适度预算仍能撬动接近前沿数字的阶段"（正对 50B/N=1-2 约束）；二手综述源：承重数字回溯一手后引（详 [论文总表](docs/论文总表.md)） |
 | 194 | **OctoThinker: Mid-training Incentivizes RL Scaling** | 上海交通大学（Pengfei Liu 组） | arXiv 2506.20512（2025.06；⚠️出窗预警 2027-06） | **[高价值]** MT 决定 RL-readiness 的学术主证（#193 文献地图 MT 侧最大单一一手）：高质量数学语料+~1% instruct 承重（89:10:1）+QA decay 段 30% 平台（分布对齐>体量）、**MT ckpt 按 post-RL 表现评**（base 分与 post-RL 解耦）、200B 数学 MT 把 MATH500 10→65.2；MT 样本格式=（问题，n 条已验证互异解法）、n≈rollout group size、无正确性过滤的多样性为负——50B MT 配比与评估纪律直接一手（详 [论文总表](docs/论文总表.md)） |
 | 195 | **PRISM: Demystifying Retention and Interaction in Mid-Training** | MIT-IBM Watson AI Lab | arXiv 2603.17074（2026.03） | **[高价值]** 跨 4 家族 7 模型 3B-24B 的 MT 系统横截面：~27B 高质量 token 稳定 +15-40 数学/代码/科学且通用不掉；**MT↔RL 权重证据一手**（MT 动 >90% 参数 vs RL ~5%、580×）——M4 §4.1"语料→轨迹旋转"时机规则的机制支撑+家族趋势 watch 基线（详 [论文总表](docs/论文总表.md)） |
+| 207 | **Web2LongTraj: Scaling Long-Horizon Agent Trajectories from Natural Web Corpora for Mid-Training** | Tencent Hy Team | arXiv 2612.29491（2026.12，preprint） | **[高价值]** 中训练数据构造 corpus-first 范式：317M web records→1.15M audited→1.9B→10.6B long-horizon tokens；Olmo-3-7B/32B、60B/40B MT、token-matched、5 recipes、组件消融、两套 SFT；7B +4.7/+9.9、32B +3.4/+5.8；同预算 7/8 Instruct+8/8 Think 胜 environment-first baseline、150B 全配方 +12B 八项全升；长上下文 packing 一样本一 block/held-out filler/intra-doc mask。**注记**：细节披露高但无代码/数据/checkpoint；agentic/dense、无 STEM/MoE、SFT 后评测；素材级不进分栏；方法参考非 STEM 配比数字（详 `OpenMidtrainingRecipe_深度分析.md` §10） |
 
 ### T3 方向参考（综述 / 假说 / 场景错位 / 待验证）
 
