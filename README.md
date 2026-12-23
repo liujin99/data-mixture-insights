@@ -64,6 +64,17 @@ data-mixture-insights/
 - **模块报告**：[工业实战精选：数据配比总结](docs/工业实战精选_数据配比总结.md)
 - **中训练专项**：[工业实战_中训练配方综述](docs/工业实战_中训练配方综述.md)
 
+| 席 | # | 来源 | 机构 | Venue | 一句话核心 |
+|---|---|------|------|-------|-----------|
+| ① | 60 | **Nemotron 3 Ultra** | NVIDIA | Tech Report (2026.6) | 数据配比最透明的大厂 TR：19 类两阶段比例全公开+定向注入价目表+RL blends 开源资产，披露密度天花板 |
+| ② | 160+161 | **Nemotron 3.5 Super/Lightning + Singhal Recipe** | NVIDIA | Tech Report (2026.10, 2610.38095) + arXiv 2610.22019 | 首个量化配方全公开的工业级 agentic 中训练：域数据 ~75%+**PT 回放 20%**（40% 无增益消融）+轨迹封顶 10-15%+SFT 桥评测 |
+| ③ | 74 | **Nemotron-CLIMB** | NVIDIA | NeurIPS 2025 | 唯一开源可复现的配比搜索参考：ClimbMix 400B 策展资产直接消费；Karpathy nanochat 采用，实测明确优于 FineWeb-Edu；**注记**：搜索未进自家生产线（生产配比=手调+消融） |
+| ④ | 73 | **MAI-Thinking-1** | Microsoft AI | Tech Report (2026.08) | 千 proxy 实证 rank non-invariance（"proxy 排名不可信"最强工业证据）+memorization-aware 重复上限+完整配比表 |
+| ⑤ | 110 | **Marin 535B** | Open Athena（Stanford 起源） | 开源工程项目 (2026.08-09) | 535B/18T 全程可审计：40 域×5 质量桶混合空间+三层选权协议+uncheatable held-out+SFT 回放 20.4% 生产实证 |
+| ⑥ | 173 | **Beam** | Reflection AI | arXiv 2611.26358 (2026.11) | 工业级生产 TR：PT 分域轮次配比+质量分档因果消融+**MT 回放第二家**（10%/35%，剂量阶段依赖）+RL 任务策展；**注记**：分数/效率主张未经独立复现、数据未开源 |
+| ⑦ | 202 | **MiMo-V2.6（Xiaomi MiMo）** | 小米 | TR PDF (2026.12；权重 MIT 全开) | 生产 TR：**MT 方法五条**——三目标定位（为 RL 备料）/agent-centric mixture（真实轨迹+repo 代码+多模态构成法）/优化器切换在 MT（AdamW→Muown 无 spike）/QAT 归 MT/MT 对齐数据（hacking 反例回灌）；数字层空如实记；**注记**：效果自报素材级 |
+| ⑧ | 190 | **MiniMax-M4** | MiniMax（国模 SOTA·信通院 Top10 唯一国产） | GitHub TR (2026.12.03；2.74T/A66B/1M；open-weight 未落) | 生产 TR：**MT 方法披露全场最厚**——三阶段配方（192K→1M 窗口日程+回放压 loss）/算力锚 **MT=PT 20%·RL=21%**（全库唯一可迁移相对量）/MOPD 动态域配比（在线刷新 mixture/专家热换）/回放 rationale 首披露/领域清单决策在 MT 层；**注记**：效果自报素材级、权重未落地（落地去注记） |
+
 ### T1 高可信度 + 高价值（可信度按准则 1–4 **综合裁定**——定理级 / 工业规模 / 强机构+强 venue / 完全开源+社区采用诸因素**同时权衡**、通常需多项强支撑；**且**直接命中场景）
 
 | # | 来源 | 机构 | Venue | 一句话核心 |
